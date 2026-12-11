@@ -29,9 +29,9 @@ Match the first row that fits. The playbook file is `playbooks/<id>.md` next to 
 
 On `feature`, when a spec and its tickets already exist, read `implement-spec` once. When it tells an implementer to call `tdd`, read `tdd`. That skill owns the tests. The observable check from this mode is the proof. `refactor` and `bug` stay on `tdd-workflow`. `bug` still starts at `diagnosing-bugs`.
 
-When `implement-spec` is absent, stay on `tdd-workflow` and say `/setup-pm51stack`. Read a skill from the pack table below when that skill is installed.
+When `implement-spec` is absent, stay on `tdd-workflow` and say `/setup-devmode`. Read a skill from the pack table below when that skill is installed.
 
-Model choices are [models.md](models.md) plus `~/.cursor/rules/pm51-models.mdc`. pstack's `how` and `why` stay on the question playbook.
+Model choices are [models.md](models.md) plus `~/.cursor/rules/devmode-models.mdc`. pstack's `how` and `why` stay on the question playbook.
 
 ## Pack skills inside a slice
 

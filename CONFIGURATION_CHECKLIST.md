@@ -82,13 +82,13 @@ If agents give generic or incorrect answers, review **`AGENTS.md`** and the rele
 
 ## Development workflow plugin
 
-The [pm51stack plugin](plugins/pm51stack/README.md) is the controller for a task. The copied `skills/` directory remains the Go, React, testing, and git standards.
+The [devmode plugin](plugins/devmode/README.md) is the controller for a task. The copied `skills/` directory remains the Go, React, testing, and git standards.
 
-- [ ] Link `plugins/pm51stack` into `~/.cursor/plugins/local/pm51stack` (command in the plugin README)
-- [ ] Run `/setup-pm51stack` and choose user profile or current project
-- [ ] Answer where this project's rules live (`.cursor/rules`, `rules`, or a path you type) and whether the forge is GitHub or GitLab. The answers are written to that project's `.cursor/rules/pm51stack.mdc`
+- [ ] Link `plugins/devmode` into `~/.cursor/plugins/local/devmode` (command in the plugin README)
+- [ ] Run `/setup-devmode` and choose user profile or current project
+- [ ] Answer where this project's rules live (`.cursor/rules`, `rules`, or a path you type) and whether the forge is GitHub or GitLab. The answers are written to that project's `.cursor/rules/devmode.mdc`
 - [ ] Optional: `/add-plugin pstack` when you want how and why answers on a read-only question
-- [ ] Try `/pm51-help` on a real task, then send the `/pm51-mode` prompt it gives you
+- [ ] Try `/devmode-help` on a real task, then send the `/devmode` prompt it gives you
 
 ## Optional Customizations
 

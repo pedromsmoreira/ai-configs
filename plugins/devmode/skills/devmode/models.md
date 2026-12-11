@@ -1,6 +1,6 @@
 # Models
 
-Each skill named in [routing.md](routing.md) belongs to one role. `/pm51-mode` reads this file, then reads `~/.cursor/rules/pm51-models.mdc` for that role's slug. `/setup-pm51stack` writes the rule. This file does not name slugs.
+Each skill named in [routing.md](routing.md) belongs to one role. `/devmode` reads this file, then reads `~/.cursor/rules/devmode-models.mdc` for that role's slug. `/setup-devmode` writes the rule. This file does not name slugs.
 
 A missing rule, a missing line, `inherit-parent`, or `auto` means follow the skill in the parent chat.
 

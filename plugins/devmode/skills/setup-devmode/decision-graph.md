@@ -1,12 +1,12 @@
-# When to use a pm51stack skill
+# When to use a devmode skill
 
-The walk below is the decision graph for the 18 skills `setup-pm51stack` installs, plus the setup skill itself. Use the table to look up a skill. Use the chart to pick one from the job in front of you.
+The walk below is the decision graph for the 18 skills `setup-devmode` installs, plus the setup skill itself. Use the table to look up a skill. Use the chart to pick one from the job in front of you.
 
-To run the graph, use `/pm51-mode` from the pm51stack plugin. The playbook for each job is [routing.md](../pm51-mode/routing.md).
+To run the graph, use `/devmode` from the devmode plugin. The playbook for each job is [routing.md](../devmode/routing.md).
 
 | Skill | Who invokes it | Use it when |
 | --- | --- | --- |
-| `setup-pm51stack` | You type it | The Matt Pocock and Addy Osmani packs are not installed in this Cursor yet |
+| `setup-devmode` | You type it | The Matt Pocock and Addy Osmani packs are not installed in this Cursor yet |
 | `setup-matt-pocock-skills` | You type it | This repo still has no `docs/agents/issue-tracker.md`, and you are about to publish a spec, tickets, or a map |
 | `wayfinder` | You type it | The work is bigger than one session and the destination is still foggy |
 | `grilling` | You or the agent | Stress-test a plan or decision that fits one session |
@@ -32,7 +32,7 @@ To run the graph, use `/pm51-mode` from the pm51stack plugin. The playbook for e
 flowchart TD
   start[Job in front of you]
   start --> installed{Skills installed in this Cursor?}
-  installed -->|No| setupPm[setup-pm51stack]
+  installed -->|No| setupPm[setup-devmode]
   installed -->|Yes| tracker{About to publish, and the tracker file is missing?}
   tracker -->|Yes| setupMatt[setup-matt-pocock-skills]
   tracker -->|No| job{What is the job?}

@@ -6,7 +6,7 @@ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd "$here/../../.." && pwd)
 cd "$root"
 
-plugin="plugins/pm51stack"
+plugin="plugins/devmode"
 fail() {
   printf '%s\n' "$1" >&2
   exit 1
@@ -48,7 +48,7 @@ check_marketplace() {
       if (depth == 1 && $0 ~ /"source"[[:space:]]*:/) source = field($0, "source")
       if ($0 ~ /\}/) {
         depth--
-        if (depth == 0 && name == "pm51stack") {
+        if (depth == 0 && name == "devmode") {
           count++
           found_source = source
         }
@@ -56,11 +56,11 @@ check_marketplace() {
     }
     END {
       if (count != 1) {
-        print "marketplace.json must list pm51stack once" > "/dev/stderr"
+        print "marketplace.json must list devmode once" > "/dev/stderr"
         exit 1
       }
-      if (found_source != "plugins/pm51stack") {
-        print "marketplace source is not plugins/pm51stack" > "/dev/stderr"
+      if (found_source != "plugins/devmode") {
+        print "marketplace source is not plugins/devmode" > "/dev/stderr"
         exit 1
       }
     }
@@ -68,8 +68,8 @@ check_marketplace() {
 }
 
 plugin_json="$plugin/.cursor-plugin/plugin.json"
-name=$(manifest_string "$plugin_json" name) || fail "plugin name is not pm51stack"
-[[ "$name" == pm51stack ]] || fail "plugin name is not pm51stack"
+name=$(manifest_string "$plugin_json" name) || fail "plugin name is not devmode"
+[[ "$name" == devmode ]] || fail "plugin name is not devmode"
 
 for key in description version license logo; do
   value=$(manifest_string "$plugin_json" "$key") || fail "plugin.json missing $key"
@@ -92,8 +92,8 @@ if [[ ! -f "$plugin/assets/logo.svg" ]]; then
   fail "missing $plugin/assets/logo.svg"
 fi
 
-if [[ -e rules/pm51stack.mdc ]]; then
-  fail "the pack ships a filled-in rules/pm51stack.mdc"
+if [[ -e rules/devmode.mdc ]]; then
+  fail "the pack ships a filled-in rules/devmode.mdc"
 fi
 
 tmp=$(mktemp -d)
@@ -103,14 +103,14 @@ find "$plugin/skills" -mindepth 2 -maxdepth 2 -name SKILL.md -printf '%h\n' \
   | xargs -n1 basename \
   | sort >"$tmp/skills"
 
-printf '%s\n' pm51-help pm51-mode setup-pm51stack | sort >"$tmp/expect-skills"
+printf '%s\n' devmode-help devmode setup-devmode | sort >"$tmp/expect-skills"
 if ! diff -u "$tmp/expect-skills" "$tmp/skills" >"$tmp/skill-diff"; then
   printf '%s\n' "plugin skill directories drifted" >&2
   cat "$tmp/skill-diff" >&2
   exit 1
 fi
 
-for name in pm51-help pm51-mode setup-pm51stack; do
+for name in devmode-help devmode setup-devmode; do
   skill="$plugin/skills/$name/SKILL.md"
   if ! awk -v n="$name" '
     BEGIN { f = 0; ok = 0; desc = 0 }
@@ -126,9 +126,9 @@ for name in pm51-help pm51-mode setup-pm51stack; do
   fi
 done
 
-grep -oE 'playbooks/[a-z0-9-]+\.md' "$plugin/skills/pm51-mode/routing.md" \
+grep -oE 'playbooks/[a-z0-9-]+\.md' "$plugin/skills/devmode/routing.md" \
   | sort -u >"$tmp/linked"
-find "$plugin/skills/pm51-mode/playbooks" -maxdepth 1 -name '*.md' -printf '%f\n' \
+find "$plugin/skills/devmode/playbooks" -maxdepth 1 -name '*.md' -printf '%f\n' \
   | sed 's#^#playbooks/#' \
   | sort >"$tmp/files"
 if ! diff -u "$tmp/linked" "$tmp/files" >"$tmp/play-diff"; then
@@ -140,17 +140,17 @@ fi
 while IFS= read -r rel; do
   id=${rel#playbooks/}
   id=${id%.md}
-  if ! grep -E -q "^# ${id^}\$" "$plugin/skills/pm51-mode/$rel"; then
+  if ! grep -E -q "^# ${id^}\$" "$plugin/skills/devmode/$rel"; then
     fail "$rel heading is not ${id^}"
   fi
-  if ! grep -E -q '^1\. ' "$plugin/skills/pm51-mode/$rel"; then
+  if ! grep -E -q '^1\. ' "$plugin/skills/devmode/$rel"; then
     fail "$rel has no numbered steps"
   fi
 done <"$tmp/files"
 
-bug_line=$(grep -n 'playbooks/bug.md' "$plugin/skills/pm51-mode/routing.md" | head -1 | cut -d: -f1)
-feature_line=$(grep -n 'playbooks/feature.md' "$plugin/skills/pm51-mode/routing.md" | head -1 | cut -d: -f1)
-signal_line=$(grep -n 'playbooks/signal.md' "$plugin/skills/pm51-mode/routing.md" | head -1 | cut -d: -f1)
+bug_line=$(grep -n 'playbooks/bug.md' "$plugin/skills/devmode/routing.md" | head -1 | cut -d: -f1)
+feature_line=$(grep -n 'playbooks/feature.md' "$plugin/skills/devmode/routing.md" | head -1 | cut -d: -f1)
+signal_line=$(grep -n 'playbooks/signal.md' "$plugin/skills/devmode/routing.md" | head -1 | cut -d: -f1)
 if [[ -z "$bug_line" || -z "$feature_line" || -z "$signal_line" ]]; then
   fail "routing.md is missing bug, feature, or signal"
 fi
@@ -158,25 +158,25 @@ if (( bug_line > feature_line || signal_line > feature_line )); then
   fail "bug and signal must be matched before feature"
 fi
 
-feature_row=$(grep 'playbooks/feature.md' "$plugin/skills/pm51-mode/routing.md" | head -1)
+feature_row=$(grep 'playbooks/feature.md' "$plugin/skills/devmode/routing.md" | head -1)
 if ! grep -F -q -- '`implement-spec` when a spec and its tickets already exist. `tdd-workflow` otherwise.' <<<"$feature_row"; then
   fail "feature row must name implement-spec when a spec and tickets exist, and tdd-workflow otherwise"
 fi
-feature_play="$plugin/skills/pm51-mode/playbooks/feature.md"
+feature_play="$plugin/skills/devmode/playbooks/feature.md"
 if ! grep -F -q 'read `implement-spec`' "$feature_play"; then
   fail "feature playbook does not build with implement-spec"
 fi
 if ! grep -F -q 'read `tdd-workflow`' "$feature_play"; then
   fail "feature playbook does not fall back to tdd-workflow"
 fi
-refactor_row=$(grep 'playbooks/refactor.md' "$plugin/skills/pm51-mode/routing.md" | head -1)
+refactor_row=$(grep 'playbooks/refactor.md' "$plugin/skills/devmode/routing.md" | head -1)
 if ! grep -F -q -- '`tdd-workflow`' <<<"$refactor_row"; then
   fail "refactor row must name tdd-workflow"
 fi
 if grep -F -q 'poteto-mode' <<<"$refactor_row"; then
   fail "refactor row names poteto-mode"
 fi
-refactor_play="$plugin/skills/pm51-mode/playbooks/refactor.md"
+refactor_play="$plugin/skills/devmode/playbooks/refactor.md"
 if ! grep -F -q 'Read `tdd-workflow`' "$refactor_play"; then
   fail "refactor playbook does not build with tdd-workflow"
 fi
@@ -184,8 +184,8 @@ if grep -F -q 'poteto-mode' "$refactor_play"; then
   fail "refactor playbook names poteto-mode"
 fi
 
-install="$plugin/skills/setup-pm51stack/scripts/install.sh"
-graph="$plugin/skills/setup-pm51stack/decision-graph.md"
+install="$plugin/skills/setup-devmode/scripts/install.sh"
+graph="$plugin/skills/setup-devmode/decision-graph.md"
 
 grep -E -- '--skill ' "$install" \
   | sed -E 's/.*--skill ([a-z0-9-]+).*/\1/' \
@@ -200,7 +200,7 @@ find skills -mindepth 2 -maxdepth 2 -name SKILL.md -printf '%h\n' \
   | sort >"$tmp/shipped"
 
 while IFS= read -r name; do
-  if ! grep -F -q -- "\`$name\`" "$plugin/skills/pm51-mode/routing.md"; then
+  if ! grep -F -q -- "\`$name\`" "$plugin/skills/devmode/routing.md"; then
     fail "routing.md does not name installed skill $name"
   fi
   if [[ -e "$plugin/skills/$name/SKILL.md" ]]; then
@@ -210,12 +210,12 @@ while IFS= read -r name; do
     fail "decision-graph.md does not list installed skill $name"
   fi
   if grep -F -x -q -- "$name" "$tmp/shipped"; then
-    fail "$name is both shipped and installed by setup-pm51stack"
+    fail "$name is both shipped and installed by setup-devmode"
   fi
 done <"$tmp/installed"
 
-if grep -F -q 'skills/setup-pm51stack' "$plugin/skills/setup-pm51stack/SKILL.md"; then
-  fail "setup skill mentions skills/setup-pm51stack"
+if grep -F -q 'skills/setup-devmode' "$plugin/skills/setup-devmode/SKILL.md"; then
+  fail "setup skill mentions skills/setup-devmode"
 fi
 
 leak_paths=(
@@ -250,13 +250,13 @@ for banned in poteto-mode how why setup-pstack; do
   fi
 done
 
-config="$plugin/skills/pm51-mode/project-config.md"
+config="$plugin/skills/devmode/project-config.md"
 if [[ ! -f "$config" ]]; then
   fail "missing $config"
 fi
 
 for phrase in \
-  '.cursor/rules/pm51stack.mdc' \
+  '.cursor/rules/devmode.mdc' \
   '.cursor/rules' \
   'A path I will type' \
   'GitHub' \
@@ -271,30 +271,30 @@ do
   fi
 done
 
-for phrase in '.cursor/rules/pm51stack.mdc' 'GitHub' 'GitLab' 'project-config.md'; do
-  if ! grep -F -q -- "$phrase" "$plugin/skills/pm51-mode/SKILL.md"; then
-    fail "pm51-mode is missing: $phrase"
+for phrase in '.cursor/rules/devmode.mdc' 'GitHub' 'GitLab' 'project-config.md'; do
+  if ! grep -F -q -- "$phrase" "$plugin/skills/devmode/SKILL.md"; then
+    fail "devmode is missing: $phrase"
   fi
 done
 
-setup_skill="$plugin/skills/setup-pm51stack/SKILL.md"
-for phrase in '.cursor/rules/pm51stack.mdc' 'GitHub' 'GitLab' '.cursor/rules' 'A path I will type'; do
+setup_skill="$plugin/skills/setup-devmode/SKILL.md"
+for phrase in '.cursor/rules/devmode.mdc' 'GitHub' 'GitLab' '.cursor/rules' 'A path I will type'; do
   if ! grep -F -q -- "$phrase" "$setup_skill"; then
     fail "setup skill is missing: $phrase"
   fi
 done
 
-if ! grep -F -q 'project-config.md' "$plugin/skills/pm51-mode/playbooks/ship.md"; then
+if ! grep -F -q 'project-config.md' "$plugin/skills/devmode/playbooks/ship.md"; then
   fail "ship playbook does not follow project-config.md"
 fi
-if ! grep -F -q 'gitlab' "$plugin/skills/pm51-mode/playbooks/ship.md"; then
+if ! grep -F -q 'gitlab' "$plugin/skills/devmode/playbooks/ship.md"; then
   fail "ship playbook does not name gitlab"
 fi
 
-models="$plugin/skills/pm51-mode/models.md"
-routing="$plugin/skills/pm51-mode/routing.md"
-mode="$plugin/skills/pm51-mode/SKILL.md"
-setup="$plugin/skills/setup-pm51stack/SKILL.md"
+models="$plugin/skills/devmode/models.md"
+routing="$plugin/skills/devmode/routing.md"
+mode="$plugin/skills/devmode/SKILL.md"
+setup="$plugin/skills/setup-devmode/SKILL.md"
 lead="$plugin/agents/workflow-lead.md"
 [[ -f "$models" ]] || fail "missing $models"
 
@@ -355,9 +355,9 @@ if ! diff -u "$tmp/roles" "$tmp/defaults" >"$tmp/role-diff"; then
   exit 1
 fi
 
-rule='~/.cursor/rules/pm51-models.mdc'
+rule='~/.cursor/rules/devmode-models.mdc'
 if ! grep -F -q -- "$rule" "$mode"; then
-  fail "pm51-mode is missing: $rule"
+  fail "devmode is missing: $rule"
 fi
 if ! grep -F -q -- "$rule" "$setup"; then
   fail "setup skill is missing: $rule"

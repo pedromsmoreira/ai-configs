@@ -1,14 +1,14 @@
 ---
-name: setup-pm51stack
-description: Install Matt Pocock skills and Addy Osmani agent skills with npx skills, then ask where project rules live and whether the forge is GitHub or GitLab. Write ~/.cursor/rules/pm51-models.mdc for per-role model choices. Point at pstack and /pm51-mode. Use when the user runs /setup-pm51stack, asks to install pstack, mattpocock/skills, or addyosmani/agent-skills, or asks to set pm51stack models.
+name: setup-devmode
+description: Install Matt Pocock skills and Addy Osmani agent skills with npx skills, then ask where project rules live and whether the forge is GitHub or GitLab. Write ~/.cursor/rules/devmode-models.mdc for per-role model choices. Point at pstack and /devmode. Use when the user runs /setup-devmode, asks to install pstack, mattpocock/skills, or addyosmani/agent-skills, or asks to set devmode models.
 disable-model-invocation: true
 ---
 
-# Setup pm51stack
+# Setup devmode
 
-Install the Matt Pocock skills and the Addy Osmani agent skills for Cursor. Then write the model rule and tell the user to start `/pm51-mode`. pstack is optional, for a read-only question.
+Install the Matt Pocock skills and the Addy Osmani agent skills for Cursor. Then write the model rule and tell the user to start `/devmode`. pstack is optional, for a read-only question.
 
-When the user asks to change models, set a budget, or write `~/.cursor/rules/pm51-models.mdc`, skip the installer and the project questions. Go to [Models](#models).
+When the user asks to change models, set a budget, or write `~/.cursor/rules/devmode-models.mdc`, skip the installer and the project questions. Go to [Models](#models).
 
 The installer is `scripts/install.sh` in this skill's directory. The flags in that script are the list. Add no others. Do not retype the `npx` lines. Do not call an installer outside this skill.
 
@@ -49,11 +49,11 @@ The skills CLI overwrites a skill when the second repository uses the same name.
 
 ## Ask for this project
 
-Read [../pm51-mode/project-config.md](../pm51-mode/project-config.md) and follow it. Ask where the rules live, and whether the forge is GitHub or GitLab. The git remote is not an answer. `.cursor/rules` is an answer only when the user chooses it.
+Read [../devmode/project-config.md](../devmode/project-config.md) and follow it. Ask where the rules live, and whether the forge is GitHub or GitLab. The git remote is not an answer. `.cursor/rules` is an answer only when the user chooses it.
 
 Rules. Offer only `.cursor/rules`, `rules`, or `A path I will type`. Forge. Offer only GitHub or GitLab.
 
-Write the answers with `scripts/project_config.sh`. Pass the rules path, `github` or `gitlab`, and the workspace root of the open project. Do not write the file by hand. The file is `.cursor/rules/pm51stack.mdc` in that project, including after a user-profile skill install.
+Write the answers with `scripts/project_config.sh`. Pass the rules path, `github` or `gitlab`, and the workspace root of the open project. Do not write the file by hand. The file is `.cursor/rules/devmode.mdc` in that project, including after a user-profile skill install.
 
 ```bash
 bash scripts/project_config.sh .cursor/rules github /absolute/path/to/the/workspace
@@ -61,7 +61,7 @@ bash scripts/project_config.sh .cursor/rules github /absolute/path/to/the/worksp
 
 ## Models
 
-Write `~/.cursor/rules/pm51-models.mdc`, an always-applied rule. One line per role. `/pm51-mode` reads it. The roles and the skills they cover are [../pm51-mode/models.md](../pm51-mode/models.md).
+Write `~/.cursor/rules/devmode-models.mdc`, an always-applied rule. One line per role. `/devmode` reads it. The roles and the skills they cover are [../devmode/models.md](../devmode/models.md).
 
 ### 1. Detect available models
 
@@ -69,7 +69,7 @@ Enumerate the model slugs you can pass to a Task subagent in this session. That 
 
 ### 2. Load current state
 
-The default role lines are the block below. If `~/.cursor/rules/pm51-models.mdc` already exists, read it. Treat its `# budget` line and its role values as the current choices. Drop a line whose role is not in the block. On a re-run, keep a role whose value is `inherit-parent` or `auto`, and keep a role whose slug family differs from the pick below. A family is the slug with its effort token and a trailing `fast` removed. Still apply the budget to a kept family's effort.
+The default role lines are the block below. If `~/.cursor/rules/devmode-models.mdc` already exists, read it. Treat its `# budget` line and its role values as the current choices. Drop a line whose role is not in the block. On a re-run, keep a role whose value is `inherit-parent` or `auto`, and keep a role whose slug family differs from the pick below. A family is the slug with its effort token and a trailing `fast` removed. Still apply the budget to a kept family's effort.
 
 ```text
 question: inherit-parent
@@ -112,14 +112,14 @@ Every real slug written is in the detected set. `inherit-parent` and `auto` alwa
 
 ### 5. Write the rule
 
-Overwrite `~/.cursor/rules/pm51-models.mdc` so a re-run stays idempotent. `alwaysApply` stays true. The angle-bracket lines are the picks after the budget. Write real slugs there.
+Overwrite `~/.cursor/rules/devmode-models.mdc` so a re-run stays idempotent. `alwaysApply` stays true. The angle-bracket lines are the picks after the budget. Write real slugs there.
 
 ```markdown
 ---
-description: pm51stack per-role model choices
+description: devmode per-role model choices
 alwaysApply: true
 ---
-# pm51stack model configuration. One line per role. Delete a line to follow that skill in the parent chat.
+# devmode model configuration. One line per role. Delete a line to follow that skill in the parent chat.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model`).
 # budget: large (xhigh)
 question: inherit-parent
@@ -144,6 +144,6 @@ Skip this section when you did not run the installer.
 
 Tell the user to do the rest in Cursor:
 
-1. `/pm51-mode` plus the task
+1. `/devmode` plus the task
 
-The model rule is `~/.cursor/rules/pm51-models.mdc`. `/add-plugin pstack` is optional. It supplies `how` and `why` for a read-only question. `/pm51-mode` comes from this plugin. pstack is installed only when Cursor reports that the plugin installed.
+The model rule is `~/.cursor/rules/devmode-models.mdc`. `/add-plugin pstack` is optional. It supplies `how` and `why` for a read-only question. `/devmode` comes from this plugin. pstack is installed only when Cursor reports that the plugin installed.

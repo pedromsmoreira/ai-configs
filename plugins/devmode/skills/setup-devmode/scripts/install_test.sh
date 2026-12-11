@@ -6,8 +6,8 @@ src="$here/install.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-mkdir -p "$tmp/bin" "$tmp/tree/plugins/pm51stack/skills/setup-pm51stack/scripts"
-cp "$src" "$tmp/tree/plugins/pm51stack/skills/setup-pm51stack/scripts/install.sh"
+mkdir -p "$tmp/bin" "$tmp/tree/plugins/devmode/skills/setup-devmode/scripts"
+cp "$src" "$tmp/tree/plugins/devmode/skills/setup-devmode/scripts/install.sh"
 
 cat >"$tmp/bin/node" <<'EOF'
 #!/usr/bin/env bash
@@ -33,7 +33,7 @@ export PATH="$tmp/bin:$PATH"
 : >"$NPX_LOG"
 
 set +e
-bash "$tmp/tree/plugins/pm51stack/skills/setup-pm51stack/scripts/install.sh" user >"$tmp/out.txt" 2>"$tmp/err.txt"
+bash "$tmp/tree/plugins/devmode/skills/setup-devmode/scripts/install.sh" user >"$tmp/out.txt" 2>"$tmp/err.txt"
 code=$?
 set -e
 
@@ -68,7 +68,7 @@ workspace="$tmp/workspace"
 mkdir -p "$workspace"
 : >"$NPX_LOG"
 set +e
-bash "$tmp/tree/plugins/pm51stack/skills/setup-pm51stack/scripts/install.sh" project "$workspace" >"$tmp/project-out.txt" 2>"$tmp/project-err.txt"
+bash "$tmp/tree/plugins/devmode/skills/setup-devmode/scripts/install.sh" project "$workspace" >"$tmp/project-out.txt" 2>"$tmp/project-err.txt"
 project_code=$?
 set -e
 if [[ "$project_code" -ne 0 ]]; then
@@ -82,7 +82,7 @@ fi
 
 : >"$NPX_LOG"
 set +e
-bash "$tmp/tree/plugins/pm51stack/skills/setup-pm51stack/scripts/install.sh" project >"$tmp/missing-out.txt" 2>"$tmp/missing-err.txt"
+bash "$tmp/tree/plugins/devmode/skills/setup-devmode/scripts/install.sh" project >"$tmp/missing-out.txt" 2>"$tmp/missing-err.txt"
 missing_code=$?
 set -e
 if [[ "$missing_code" -eq 0 ]]; then

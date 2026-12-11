@@ -24,13 +24,13 @@ printf '%s\n' 'existing rule' >"$profile/rules/keep.mdc"
 
 bash "$src" .cursor/rules gitlab "$project" >"$tmp/project-out.txt"
 
-if [[ ! -f "$project/.cursor/rules/pm51stack.mdc" ]]; then
-  fail "project config is not at .cursor/rules/pm51stack.mdc"
+if [[ ! -f "$project/.cursor/rules/devmode.mdc" ]]; then
+  fail "project config is not at .cursor/rules/devmode.mdc"
 fi
-grep -q '^rules: .cursor/rules$' "$project/.cursor/rules/pm51stack.mdc" || fail "project config lost the rules path"
-grep -q '^forge: gitlab$' "$project/.cursor/rules/pm51stack.mdc" || fail "project config lost the forge"
-grep -q '^alwaysApply: true$' "$project/.cursor/rules/pm51stack.mdc" || fail "project config is not always applied"
-if [[ -e "$profile/rules/pm51stack.mdc" || -e "$profile/.cursor" ]]; then
+grep -q '^rules: .cursor/rules$' "$project/.cursor/rules/devmode.mdc" || fail "project config lost the rules path"
+grep -q '^forge: gitlab$' "$project/.cursor/rules/devmode.mdc" || fail "project config lost the forge"
+grep -q '^alwaysApply: true$' "$project/.cursor/rules/devmode.mdc" || fail "project config is not always applied"
+if [[ -e "$profile/rules/devmode.mdc" || -e "$profile/.cursor" ]]; then
   fail "project config was written into the user profile"
 fi
 if [[ "$(cat "$profile/rules/keep.mdc")" != "existing rule" ]]; then
@@ -52,7 +52,7 @@ set -e
 if [[ "$newline" -eq 0 ]]; then
   fail "rules path with a newline was accepted"
 fi
-if grep -q 'INJECTED' "$project/.cursor/rules/pm51stack.mdc"; then
+if grep -q 'INJECTED' "$project/.cursor/rules/devmode.mdc"; then
   fail "rejected newline path was still written"
 fi
 

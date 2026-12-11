@@ -22,7 +22,7 @@ choose_scope() {
     1|user|"user profile") echo user ;;
     2|project|"current project") echo project ;;
     *)
-      echo "setup-pm51stack: choose user profile or current project." >&2
+      echo "setup-devmode: choose user profile or current project." >&2
       return 2
       ;;
   esac
@@ -44,13 +44,13 @@ case "$scope" in
   project|"current project") scope=project ;;
   *)
     usage
-    echo "setup-pm51stack: unknown destination '${scope}'." >&2
+    echo "setup-devmode: unknown destination '${scope}'." >&2
     exit 2
     ;;
 esac
 
 if ! command -v node >/dev/null 2>&1 || ! command -v npx >/dev/null 2>&1; then
-  echo "setup-pm51stack: install Node.js 22.20 or later so npx can run." >&2
+  echo "setup-devmode: install Node.js 22.20 or later so npx can run." >&2
   exit 1
 fi
 
@@ -59,7 +59,7 @@ major=${ver%%.*}
 rest=${ver#*.}
 minor=${rest%%.*}
 if (( major < 22 )) || { (( major == 22 )) && (( minor < 20 )); }; then
-  echo "setup-pm51stack: Node.js ${ver} is too old. The skills CLI needs Node.js 22.20 or later." >&2
+  echo "setup-devmode: Node.js ${ver} is too old. The skills CLI needs Node.js 22.20 or later." >&2
   exit 1
 fi
 
@@ -70,7 +70,7 @@ fi
 
 if [[ "$scope" == project ]]; then
   if [[ -z "$project_root" || ! -d "$project_root" ]]; then
-    echo "setup-pm51stack: project install needs the workspace root." >&2
+    echo "setup-devmode: project install needs the workspace root." >&2
     exit 2
   fi
   cd "$project_root"
