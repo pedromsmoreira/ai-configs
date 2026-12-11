@@ -112,6 +112,8 @@ See [skills/README.md](skills/README.md) for the skills that ship in this pack, 
 
 The day-to-day workflow is the [pm51stack plugin](plugins/pm51stack/README.md). `/pm51-mode` picks the phase and reads the skill that owns it. `/pm51-help` names that phase and stops. `/setup-pm51stack` runs `plugins/pm51stack/skills/setup-pm51stack/scripts/install.sh`, asks where this project's rules live and whether the forge is GitHub or GitLab, then runs `plugins/pm51stack/skills/setup-pm51stack/scripts/project_config.sh` with the workspace root. The answers are written to that project's `.cursor/rules/pm51stack.mdc`.
 
+Claude Code loads that same plugin directory with `--plugin-dir`. The commands and the install steps are in [plugins/devmode/CLAUDE_CODE.md](plugins/devmode/CLAUDE_CODE.md).
+
 ### Quick Reference
 
 See [rules/skills-index.mdc](rules/skills-index.mdc) for a task-to-skill mapping table.

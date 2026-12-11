@@ -61,6 +61,10 @@ ln -sfn "$(pwd)/plugins/pm51stack" ~/.cursor/plugins/local/pm51stack
 
 `/setup-pm51stack` runs `plugins/pm51stack/skills/setup-pm51stack/scripts/install.sh`. Copying the pack's `skills/` does not include that installer.
 
+## Use it in Claude Code
+
+The same directory loads in Claude Code. Commands, the Claude Code skill install, and the pieces that stay on Cursor are in [CLAUDE_CODE.md](CLAUDE_CODE.md).
+
 ## Publish it as a marketplace
 
 This repository's [`.cursor-plugin/marketplace.json`](../../.cursor-plugin/marketplace.json) lists `pm51stack`. To submit, push the repository and open [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). The manifest format is the [Cursor plugins reference](https://cursor.com/docs/reference/plugins).
@@ -79,6 +83,7 @@ This repository's [`.cursor-plugin/marketplace.json`](../../.cursor-plugin/marke
 ```text
 plugins/pm51stack/
 ├── .cursor-plugin/plugin.json
+├── CLAUDE_CODE.md
 ├── agents/workflow-lead.md
 ├── rules/pm51-workflow.mdc
 ├── skills/pm51-mode/
