@@ -1,25 +1,25 @@
 # Project configuration
 
-`.cursor/rules/pm51stack.mdc` is an always-applied Cursor rule. It records two answers: where that project's standards live, and whether the forge is GitHub or GitLab. Cursor loads it on every session in the project. Model choices for this workflow live in `~/.cursor/rules/pm51-models.mdc`, which `/setup-pm51stack` writes. That file is per user. This file is per project.
+`.cursor/rules/devmode.mdc` is an always-applied Cursor rule. It records two answers: where that project's standards live, and whether the forge is GitHub or GitLab. Cursor loads it on every session in the project. Model choices for this workflow live in `~/.cursor/rules/devmode-models.mdc`, which `/setup-devmode` writes. That file is per user. This file is per project.
 
-The `rules` line is the standards directory. This rule is the record of the answers. It is not a coding standard. When the standards directory is `.cursor/rules`, skip `pm51stack.mdc` while reading standards.
+The `rules` line is the standards directory. This rule is the record of the answers. It is not a coding standard. When the standards directory is `.cursor/rules`, skip `devmode.mdc` while reading standards.
 
 The workflow asks the user. The git remote is not an answer. A CI file is not an answer. A directory that happens to exist is not an answer. `.cursor/rules` is an answer only when the user chooses it.
 
-The file is always `.cursor/rules/pm51stack.mdc` in the project those answers belong to. A user-profile install places skills in every project. It does not place this rule in the user profile. One project's forge must not become the answer for every other project. When `.cursor/pm51stack.md` exists and the rule does not, copy its `rules` and `forge` lines into the project rule and delete `.cursor/pm51stack.md`. Tell the user.
+The file is always `.cursor/rules/devmode.mdc` in the project those answers belong to. A user-profile install places skills in every project. It does not place this rule in the user profile. One project's forge must not become the answer for every other project.
 
 `docs/agents/issue-tracker.md` is the Matt Pocock tracker file. It stays a separate file. The `forge` line is what you tell `setup-matt-pocock-skills` when that skill asks.
 
 ## When to ask
 
-`/setup-pm51stack` asks every time. When `.cursor/rules/pm51stack.mdc` already exists, show the two lines, then ask with AskQuestion. Offer only:
+`/setup-devmode` asks every time. When `.cursor/rules/devmode.mdc` already exists, show the two lines, then ask with AskQuestion. Offer only:
 
 - Keep these answers
 - Answer again
 
 Keep leaves the file as it is. Answer again asks the two questions below.
 
-`/pm51-mode` reads `.cursor/rules/pm51stack.mdc` in the project root. A valid file is used as written. When it is missing, or a line fails the checks below, ask the two questions, write that file in this project, then continue the task.
+`/devmode` reads `.cursor/rules/devmode.mdc` in the project root. A valid file is used as written. When it is missing, or a line fails the checks below, ask the two questions, write that file in this project, then continue the task.
 
 When the user has already named the rules path and the forge in this conversation, confirm the two lines and write them. Ask only for the one they have not named.
 
@@ -48,14 +48,14 @@ Record `github` or `gitlab`.
 
 The file has exactly this shape. `<path>` is the standards directory. `<forge>` is `github` or `gitlab`. `alwaysApply` stays true.
 
-`/setup-pm51stack` writes it by running `scripts/project_config.sh` in the setup skill. Pass the rules path, `github` or `gitlab`, and the workspace root. Do not write the file by hand. The workspace root is the project the user has open. It is not this skill's directory and it is not the Cursor user profile.
+`/setup-devmode` writes it by running `scripts/project_config.sh` in the setup skill. Pass the rules path, `github` or `gitlab`, and the workspace root. Do not write the file by hand. The workspace root is the project the user has open. It is not this skill's directory and it is not the Cursor user profile.
 
 ```markdown
 ---
-description: pm51stack project choices for the standards directory and the forge
+description: devmode project choices for the standards directory and the forge
 alwaysApply: true
 ---
-# pm51stack project
+# devmode project
 
 rules: <path>
 forge: <forge>

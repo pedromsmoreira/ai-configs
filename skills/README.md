@@ -4,7 +4,7 @@ These skills follow the [Agent Skills specification](https://agentskills.io/spec
 
 Skills in this pack complement the agents in `../agents/` and point at `../rules/`. [`../rules/skills-index.mdc`](../rules/skills-index.mdc) maps tasks to the skills that ship here.
 
-Matt Pocock skills and Addy Osmani skills are not in this pack. The pm51stack plugin's `/setup-pm51stack` installs them. When to use each installed skill is [decision-graph.md](../plugins/pm51stack/skills/setup-pm51stack/decision-graph.md).
+Matt Pocock skills and Addy Osmani skills are not in this pack. The devmode plugin's `/setup-devmode` installs them. When to use each installed skill is [decision-graph.md](../plugins/devmode/skills/setup-devmode/decision-graph.md).
 
 `disable-model-invocation: true` means the skill loads when you name it, for example `/go-backend`. `conventional-commits` omits that flag, so Cursor can invoke it from the task.
 
@@ -48,8 +48,8 @@ From the repository root, run:
 
 ```bash
 bash skills/shipped_test.sh
-bash plugins/pm51stack/skills/setup-pm51stack/scripts/install_test.sh
-bash plugins/pm51stack/scripts/plugin_test.sh
+bash plugins/devmode/skills/setup-devmode/scripts/install_test.sh
+bash plugins/devmode/scripts/plugin_test.sh
 ```
 
 ### Manual checks

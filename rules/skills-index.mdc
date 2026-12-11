@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Skills that ship in this pack
 
-This index lists the skills in `skills/`. Matt Pocock skills and Addy Osmani skills are installed by `/setup-pm51stack` in the pm51stack plugin. When to use those, read `../plugins/pm51stack/skills/setup-pm51stack/decision-graph.md`. The runnable workflow is `plugins/pm51stack`.
+This index lists the skills in `skills/`. Matt Pocock skills and Addy Osmani skills are installed by `/setup-devmode` in the devmode plugin. When to use those, read `../plugins/devmode/skills/setup-devmode/decision-graph.md`. The runnable workflow is `plugins/devmode`.
 
 | Task | Skill | Key rules |
 |------|-------|-----------|
@@ -18,10 +18,10 @@ This index lists the skills in `skills/`. Matt Pocock skills and Addy Osmani ski
 | TDD cycle | `tdd-workflow` | test-driven-development |
 | Commit messages and pull-request titles | `conventional-commits` | agent-behavior |
 | Stage and create git commits | `git-commit` | conventional-commits, agent-behavior |
-| Install Matt Pocock skills, Addy Osmani skills, and point at pstack | `/setup-pm51stack` in the pm51stack plugin | `plugins/pm51stack/skills/setup-pm51stack/SKILL.md` |
-| Run the development workflow (plugin) | `/pm51-mode` in the pm51stack plugin | `plugins/pm51stack/skills/pm51-mode/SKILL.md` |
+| Install Matt Pocock skills, Addy Osmani skills, and point at pstack | `/setup-devmode` in the devmode plugin | `plugins/devmode/skills/setup-devmode/SKILL.md` |
+| Run the development workflow (plugin) | `/devmode` in the devmode plugin | `plugins/devmode/skills/devmode/SKILL.md` |
 
-Skills in this pack are in `../skills/<name>/SKILL.md`. That path is relative to `rules/`. At the repository root the same files are `skills/<name>/SKILL.md`. `/setup-pm51stack` and `/pm51-mode` are commands in the pm51stack plugin.
+Skills in this pack are in `../skills/<name>/SKILL.md`. That path is relative to `rules/`. At the repository root the same files are `skills/<name>/SKILL.md`. `/setup-devmode` and `/devmode` are commands in the devmode plugin.
 
 ## How to use
 
@@ -29,7 +29,7 @@ Skills in this pack are in `../skills/<name>/SKILL.md`. That path is relative to
 2. Read that skill.
 3. Follow the rules the table names.
 
-For planning, debugging, review, and launch, run `/setup-pm51stack`, then use `../plugins/pm51stack/skills/setup-pm51stack/decision-graph.md`.
+For planning, debugging, review, and launch, run `/setup-devmode`, then use `../plugins/devmode/skills/setup-devmode/decision-graph.md`.
 
 ## Rule reference
 
