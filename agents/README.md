@@ -5,7 +5,7 @@ This directory contains specialized AI agent configurations for this project's d
 
 ## Agent Skills
 
-Task-focused instructions that follow the [Agent Skills specification](https://agentskills.io/specification) live in `../skills/`. They complement the agents here. The list is [`../skills/README.md`](../skills/README.md). Validate with `make validate-skills` when skills-ref is installed.
+Task-focused instructions that follow the [Agent Skills specification](https://agentskills.io/specification) live in `../skills/`. They complement the agents here. The list is [`../skills/README.md`](../skills/README.md). Validate this pack with `bash skills/shipped_test.sh`. When skills-ref is installed, also run `skills-ref validate skills`.
 
 ## Available Agents
 
