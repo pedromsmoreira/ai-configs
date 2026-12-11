@@ -77,4 +77,57 @@ if [[ "$noroot" -eq 0 ]]; then
   fail "missing project root was accepted"
 fi
 
+bash "$src" 'docs\standards' github "$project" >"$tmp/slash-out.txt"
+grep -q '^rules: docs/standards$' "$project/.cursor/rules/devmode.mdc" || fail "backslash rules path was not stored with slashes"
+
+set +e
+bash "$src" 'docs\..\secrets' github "$project" >"$tmp/dotdot.txt" 2>&1
+dotdot=$?
+set -e
+if [[ "$dotdot" -eq 0 ]]; then
+  fail "backslash rules path with .. was accepted"
+fi
+if grep -q 'secrets' "$project/.cursor/rules/devmode.mdc"; then
+  fail "rejected backslash path was still written"
+fi
+
+nested_app="$tmp/cursor-home/.cursor/plugins/local/app"
+mkdir -p "$nested_app"
+set +e
+bash "$src" rules github "$nested_app" >"$tmp/nested-app.txt" 2>&1
+nested_app_code=$?
+set -e
+if [[ "$nested_app_code" -eq 0 ]]; then
+  fail "a project root inside .cursor was accepted"
+fi
+if [[ -e "$nested_app/.cursor" ]]; then
+  fail "rejected nested root still created .cursor"
+fi
+
+real="$tmp/real-project"
+mkdir -p "$real"
+link="$tmp/link-into-cursor"
+if ln -s "$cursor_dir" "$link" && [[ -L "$link" ]]; then
+  set +e
+  bash "$src" rules github "$link" >"$tmp/link.txt" 2>&1
+  link_code=$?
+  set -e
+  if [[ "$link_code" -eq 0 ]]; then
+    fail "a symlink that resolves inside .cursor was accepted"
+  fi
+  if [[ -e "$cursor_dir/.cursor" ]]; then
+    fail "rejected symlink still created .cursor inside the profile"
+  fi
+
+  mkdir -p "$cursor_dir/plugins/local"
+  ln -s "$real" "$cursor_dir/plugins/local/devmode"
+  bash "$src" .cursor/rules github "$cursor_dir/plugins/local/devmode" >"$tmp/real-out.txt"
+  if [[ ! -f "$real/.cursor/rules/devmode.mdc" ]]; then
+    fail "symlink to a real project did not write into that project"
+  fi
+  grep -q '^rules: .cursor/rules$' "$real/.cursor/rules/devmode.mdc" || fail "real project lost the rules path"
+else
+  rm -rf "$link"
+fi
+
 printf '%s\n' "ok"

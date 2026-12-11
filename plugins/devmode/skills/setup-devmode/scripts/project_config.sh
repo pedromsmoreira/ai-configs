@@ -13,9 +13,24 @@ if [[ $# -ne 3 ]]; then
   exit 2
 fi
 
-rules_path="$1"
+rules_path="${1//\\//}"
 forge="$2"
 root="$3"
+
+# A .cursor path component means this directory is already inside Cursor's config tree.
+cursor_config_tree() {
+  local path="$1"
+  local part
+  local -a parts
+  path="${path//\\//}"
+  IFS=/ read -ra parts <<< "$path"
+  for part in "${parts[@]}"; do
+    if [[ "$part" == ".cursor" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
 
 case "$forge" in
   github|gitlab) ;;
@@ -25,7 +40,7 @@ case "$forge" in
     ;;
 esac
 
-if [[ "$rules_path" == *[[:cntrl:]]* || "$rules_path" == *\\* || "$rules_path" == /* || "$rules_path" =~ ^[A-Za-z]: ]]; then
+if [[ "$rules_path" == *[[:cntrl:]]* || "$rules_path" == /* || "$rules_path" =~ ^[A-Za-z]: ]]; then
   echo "setup-devmode: rules path must be a single relative path." >&2
   exit 2
 fi
@@ -48,13 +63,12 @@ if [[ -z "$root" || ! -d "$root" ]]; then
 fi
 
 cd "$root"
-dest="${PWD}/.cursor/rules/devmode.mdc"
-case "$dest" in
-  */.cursor/.cursor/*)
-    echo "setup-devmode: refusing to create .cursor/rules inside a directory that is already .cursor." >&2
-    exit 1
-    ;;
-esac
+root=$(pwd -P)
+if cursor_config_tree "$root"; then
+  echo "setup-devmode: refusing to create .cursor/rules inside a directory that is already .cursor." >&2
+  exit 1
+fi
+dest="${root}/.cursor/rules/devmode.mdc"
 
 mkdir -p "$(dirname "$dest")"
 cat >"$dest" <<EOF
