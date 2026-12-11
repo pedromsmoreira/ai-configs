@@ -25,7 +25,7 @@ Edit **`AGENTS.md`** at the application repository root:
 Review these agent files and update `docs/` path references to match your project:
 
 - [ ] `.cursor/agents/be-engineer.md` (in the **target** project, after install):
-  - [ ] Line 157-159: Update knowledge base paths
+  - [ ] Update `docs/architecture/`, `docs/authentication/`, `docs/implementation/`, `docs/testing/`, and `docs/backlog/` so they match this project
   - [ ] Check documentation references match your structure
 - [ ] `.cursor/agents/fe-engineer.md`:
   - [ ] Line 155-160: Update knowledge base paths
@@ -55,7 +55,8 @@ Check if these rules need customization:
 
 ### Automated Checks
 
-- [ ] Run `make validate-skills` (if [skills-ref](https://agentskills.io/specification) installed)
+- [ ] Run `bash skills/shipped_test.sh`
+- [ ] Run `skills-ref validate skills` when [skills-ref](https://agentskills.io/specification) is installed
 - [ ] Verify no placeholders remain in **AGENTS.md**:
   ```bash
   grep "\[PLACEHOLDER\]" AGENTS.md
@@ -169,7 +170,7 @@ Skills must follow the [Agent Skills specification](https://agentskills.io/speci
 - [ ] Add skills validation to CI pipeline (if skills-ref available):
   ```yaml
   - name: Validate Agent Skills
-    run: make validate-skills
+    run: skills-ref validate skills
   ```
 - [ ] Consider linting rules for consistency
 
@@ -211,7 +212,7 @@ Before considering setup complete:
 **Solution**: 
 1. Check skill names in frontmatter match directory names exactly
 2. Verify `SKILL.md` files exist in each skill directory
-3. Run `make validate-skills` if available
+3. Run `bash skills/shipped_test.sh`, and `skills-ref validate skills` when skills-ref is installed
 
 ### Issue: Agents suggest wrong patterns
 

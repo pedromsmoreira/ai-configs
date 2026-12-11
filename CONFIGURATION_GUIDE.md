@@ -58,11 +58,15 @@ Review agent files and update any `docs/` path references to match your project:
 
 ### 4. Validate Configuration
 
-If you have [skills-ref](https://agentskills.io/specification) installed:
+From this repository:
 
 ```bash
-make validate-skills
-# or
+bash skills/shipped_test.sh
+```
+
+When [skills-ref](https://agentskills.io/specification) is installed:
+
+```bash
 skills-ref validate skills
 ```
 
@@ -199,8 +203,11 @@ your-project/
 Before committing changes, verify your configuration:
 
 ```bash
-# Validate skills (if skills-ref installed)
-make validate-skills
+# Validate the skills that ship in this pack
+bash skills/shipped_test.sh
+
+# When skills-ref is installed
+skills-ref validate skills
 
 # Check AGENTS.md is customized
 grep "\[PLACEHOLDER\]" AGENTS.md

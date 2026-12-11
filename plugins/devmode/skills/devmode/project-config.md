@@ -33,7 +33,7 @@ Offer only these options.
 - `rules`
 - A path I will type
 
-The third option asks for the path in the next message. The path is one relative path. It has no newline or other control character, no `..`, and no leading slash. A path that fails that check is asked again.
+The third option asks for the path in the next message. The path is one relative path. It has no newline or other control character, no `..`, and no leading slash. A backslash is stored as a slash. A path that fails that check is asked again.
 
 ## Forge question
 
@@ -48,7 +48,7 @@ Record `github` or `gitlab`.
 
 The file has exactly this shape. `<path>` is the standards directory. `<forge>` is `github` or `gitlab`. `alwaysApply` stays true.
 
-`/setup-devmode` writes it by running `scripts/project_config.sh` in the setup skill. Pass the rules path, `github` or `gitlab`, and the workspace root. Do not write the file by hand. The workspace root is the project the user has open. It is not this skill's directory and it is not the Cursor user profile.
+`/setup-devmode` writes it by running `scripts/project_config.sh` in the setup skill. Pass the rules path, `github` or `gitlab`, and the workspace root. Do not write the file by hand. The workspace root is the project the user has open. It is not this skill's directory and it is not the Cursor user profile. A root inside a `.cursor` directory is refused, including when a symlink resolves there. Pass the project directory.
 
 ```markdown
 ---
