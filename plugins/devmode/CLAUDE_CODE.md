@@ -83,7 +83,7 @@ A later refresh is `npx skills update -g -y` after a user-profile install, and `
 
 ## Install this pack’s skills
 
-The plugin routes to this pack. It does not contain those skills. Copy the eight directories from this repository’s `skills/` into the project’s `.claude/skills/`, or into `~/.claude/skills/` when every project should see them.
+The plugin routes to this pack. It does not contain those skills. Copy the nine directories from this repository’s `skills/` into the project’s `.claude/skills/`, or into `~/.claude/skills/` when every project should see them.
 
 From a checkout of this repository:
 
@@ -98,6 +98,7 @@ cp -r \
   skills/testing \
   skills/conventional-commits \
   skills/git-commit \
+  skills/dev \
   /path/to/your-project/.claude/skills/
 ```
 
@@ -109,11 +110,11 @@ New-Item -ItemType Directory -Force -Path $dest | Out-Null
 Copy-Item -Recurse `
   skills\go-backend, skills\rest-api-design, skills\frontend-react, `
   skills\database-migrations, skills\tdd-workflow, skills\testing, `
-  skills\conventional-commits, skills\git-commit `
+  skills\conventional-commits, skills\git-commit, skills\dev `
   $dest
 ```
 
-A symlink of those eight directories keeps them tied to the checkout. Copying into `.claude/skills/` leaves skills that are already there in place.
+A symlink of those nine directories keeps them tied to the checkout. Copying into `.claude/skills/` leaves skills that are already there in place.
 
 Skill files follow the [Agent Skills](https://code.claude.com/docs/en/skills) shape Claude Code already loads.
 

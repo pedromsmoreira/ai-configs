@@ -18,6 +18,7 @@ This index lists the skills in `skills/`. Matt Pocock skills and Addy Osmani ski
 | TDD cycle | `tdd-workflow` | test-driven-development |
 | Commit messages and pull-request titles | `conventional-commits` | agent-behavior |
 | Stage and create git commits | `git-commit` | conventional-commits, agent-behavior |
+| One task through a pull request or merge request | `dev` | test-driven-development, agent-behavior |
 | Install Matt Pocock skills, Addy Osmani skills, and point at pstack | `/setup-devmode` in the devmode plugin | `plugins/devmode/skills/setup-devmode/SKILL.md` |
 | Run the development workflow (plugin) | `/devmode` in the devmode plugin | `plugins/devmode/skills/devmode/SKILL.md` |
 

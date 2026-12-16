@@ -112,7 +112,7 @@ Skills are task-focused instructions following the [Agent Skills specification](
 
 ### Available Skills
 
-See [skills/README.md](skills/README.md) for the skills that ship in this pack, grouped as Go, React, testing, and git. Matt Pocock skills and Addy Osmani skills are installed by [setup-devmode](plugins/devmode/skills/setup-devmode/SKILL.md). When to use each one is [decision-graph.md](plugins/devmode/skills/setup-devmode/decision-graph.md).
+See [skills/README.md](skills/README.md) for the skills that ship in this pack, grouped as Go, React, testing, git, and delivery. Matt Pocock skills and Addy Osmani skills are installed by [setup-devmode](plugins/devmode/skills/setup-devmode/SKILL.md). When to use each one is [decision-graph.md](plugins/devmode/skills/setup-devmode/decision-graph.md).
 
 The day-to-day workflow is the [devmode plugin](plugins/devmode/README.md). `/devmode` picks the phase and reads the skill that owns it. `/devmode-help` names that phase and stops. `/setup-devmode` runs `plugins/devmode/skills/setup-devmode/scripts/install.sh`, asks where this project's rules live and whether the forge is GitHub or GitLab, then runs `plugins/devmode/skills/setup-devmode/scripts/project_config.sh` with the workspace root. The answers are written to that project's `.cursor/rules/devmode.mdc`.
 
