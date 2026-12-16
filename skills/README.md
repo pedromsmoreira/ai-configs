@@ -36,6 +36,12 @@ Matt Pocock skills and Addy Osmani skills are not in this pack. The devmode plug
 | `conventional-commits` | Commit messages and pull-request titles per Conventional Commits |
 | `git-commit` | Stage files and create commits |
 
+## Delivery
+
+| Skill | Purpose |
+|-------|---------|
+| `dev` | One task from an updated `main` or `master` through a branch, a plan, an optional diagram, TDD slices, evidence, and a pull request or merge request. Named with `/dev`. |
+
 ## Validation
 
 If you have the [skills-ref](https://agentskills.io/specification) tool, from this directory run:

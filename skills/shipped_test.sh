@@ -9,6 +9,7 @@ cd "$root"
 keep=(
   conventional-commits
   database-migrations
+  dev
   frontend-react
   git-commit
   go-backend

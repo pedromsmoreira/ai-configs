@@ -83,7 +83,7 @@ If agents give generic or incorrect answers, review **`AGENTS.md`** and the rele
 
 ## Development workflow plugin
 
-The [devmode plugin](plugins/devmode/README.md) is the controller for a task. The copied `skills/` directory remains the Go, React, testing, and git standards.
+The [devmode plugin](plugins/devmode/README.md) is the controller for a task. The copied `skills/` directory remains the Go, React, testing, git, and delivery standards.
 
 - [ ] Link `plugins/devmode` into `~/.cursor/plugins/local/devmode` (command in the plugin README)
 - [ ] Run `/setup-devmode` and choose user profile or current project
