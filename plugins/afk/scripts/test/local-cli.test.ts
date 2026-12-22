@@ -2,11 +2,14 @@ import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import {
+  AFK_LOGS_DIR_REL,
+  AFK_WORKTREES_DIR_REL,
   normalizeRuntimeProvider,
   resolveProviderFromConfig,
   DEFAULT_RUNTIME_PROVIDER,
   mergeLocalCliConfig,
 } from "../lib/afk-config.js";
+import { toPosixPath } from "../lib/platform.js";
 import { buildAgentCommand, resolveWorktreesRoot } from "../lib/local-cli-command.js";
 import {
   gitWorktreeAddArgs,
@@ -16,6 +19,10 @@ import {
 import { LocalCliAdapter } from "../lib/adapters/local-cli.js";
 import { resolveRuntimeAdapter } from "../lib/runtime-adapter.js";
 import "../lib/register-adapters.js";
+
+function agentsAfkWorktreesRoot(repoPath: string): string {
+  return path.join(repoPath, ".agents", "afk", "worktrees");
+}
 
 const baseReq = {
   correlationId: "42-slice-api",
@@ -99,13 +106,13 @@ describe("git worktree helpers", () => {
     const repo = path.join("C:", "projects", "app");
     const dir = worktreeDirectory({
       repoPath: repo,
-      worktreesRoot: path.join(repo, ".agents/afk", "worktrees"),
+      worktreesRoot: agentsAfkWorktreesRoot(repo),
       correlationId: "42/slice",
       workerBranch: "b",
       baseRef: "main",
     });
-    assert.ok(dir.includes(".agents/afk"));
-    assert.ok(dir.includes("42-slice") || dir.includes("42-slice"));
+    assert.ok(toPosixPath(dir).includes(toPosixPath(AFK_WORKTREES_DIR_REL)));
+    assert.ok(dir.includes("42-slice"));
   });
 
   it("gitWorktreeAddArgs includes -b for new branch", () => {
@@ -124,7 +131,7 @@ describe("git worktree helpers", () => {
 
   it("resolveWorktreesRoot relative to repo", () => {
     const root = resolveWorktreesRoot("/repo", mergeLocalCliConfig());
-    assert.equal(root, path.join("/repo", ".agents/afk", "worktrees"));
+    assert.equal(root, path.join("/repo", ".agents", "afk", "worktrees"));
   });
 });
 
@@ -140,7 +147,7 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
         add: async (spec) =>
           worktreeDirectory({
             ...spec,
-            worktreesRoot: path.join(spec.repoPath, ".agents/afk", "worktrees"),
+            worktreesRoot: agentsAfkWorktreesRoot(spec.repoPath),
           }),
         remove: async (_repo, wt) => {
           removed.push(wt);
@@ -177,7 +184,7 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
       assert.doesNotMatch(ev.message, /^\/Users\//);
       assert.doesNotMatch(ev.message, /\/tmp\/afk-repo/);
     }
-    assert.ok(rec?.logPath.includes(path.join(".agents/afk", "logs")));
+    assert.ok(toPosixPath(rec!.logPath).includes(toPosixPath(AFK_LOGS_DIR_REL)));
 
     await adapter.stop(handle, "done");
     assert.equal(removed.length, 1);
@@ -187,6 +194,6 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
 
   it("previewWorktreePath stays under repo worktrees dir", () => {
     const wt = adapter.previewWorktreePath(baseReq);
-    assert.ok(wt.startsWith(path.join(baseReq.repoPath, ".agents/afk", "worktrees")));
+    assert.ok(wt.startsWith(agentsAfkWorktreesRoot(baseReq.repoPath)));
   });
 });
