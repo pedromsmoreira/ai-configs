@@ -1,5 +1,9 @@
 import "./register-adapters.js";
-import { createRuntimeAdapter, listRuntimeAdapterIds } from "./runtime-adapter.js";
+import {
+  listRuntimeAdapterIds,
+  resolveRuntimeAdapter,
+  DEFAULT_RUNTIME_PROVIDER,
+} from "./runtime-adapter.js";
 
 const sub = process.argv[2];
 
@@ -10,6 +14,7 @@ async function main(): Promise<void> {
         "afk dequeue: poll GitHub for afk:queued issues (wire GitHub App token in integration).",
       );
       console.log("Registered runtimes:", listRuntimeAdapterIds().join(", "));
+      console.log("Default provider:", DEFAULT_RUNTIME_PROVIDER);
       break;
     case "plan":
       console.log("afk plan: generate Plan artifact (use afk-planner persona + afk-plan skill).");
@@ -28,10 +33,8 @@ async function main(): Promise<void> {
       process.exit(1);
   }
 
-  if (process.env.AFK_RUNTIME) {
-    const adapter = createRuntimeAdapter(process.env.AFK_RUNTIME);
-    console.log(`Active runtime adapter: ${adapter.id()}`);
-  }
+  const adapter = resolveRuntimeAdapter();
+  console.log(`Active runtime adapter: ${adapter.id()}`);
 }
 
 main().catch((err) => {

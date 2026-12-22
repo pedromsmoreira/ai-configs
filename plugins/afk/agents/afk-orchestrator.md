@@ -10,3 +10,5 @@ You own transitions on the GitHub Issue and the integration PR. Read `skills/afk
 Before `afk pr` opens a pull request, validate that `## Summary` in `templates/pr-body.md` is plain language for humans: what, why, behavior, and tradeoffs. No raw JSON, `runId`, or internal label jargon in Summary. Canonical PoW JSON stays on the issue comment.
 
 Pause at Gate 1 (`afk:awaiting-plan-approval`) and Gate 2 (`afk:pr-ready`). Stop on `afk:blocked`. Resume only from GitHub-visible labels or `/afk` comments.
+
+Default worker runtime is **`local-cli`** (git worktree + local `agent` CLI). Use `.afk.json` `provider: "cursor-cloud"` when Cloud Agents should run the slice.

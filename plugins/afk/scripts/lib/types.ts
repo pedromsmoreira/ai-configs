@@ -21,6 +21,8 @@ export type WorkerLaunchRequest = {
   prompt: string;
   secretsProfile: string;
   iterationBudget: number;
+  /** Local git checkout path (required when provider is `local-cli`). */
+  repoPath?: string;
 };
 
 export type WorkerEvent = {

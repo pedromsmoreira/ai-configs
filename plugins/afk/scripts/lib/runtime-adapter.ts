@@ -1,4 +1,11 @@
+import {
+  DEFAULT_RUNTIME_PROVIDER,
+  normalizeRuntimeProvider,
+  type RuntimeProvider,
+} from "./afk-config.js";
 import type { ArtifactRef, WorkerEvent, WorkerHandle, WorkerLaunchRequest, WorkerStatus } from "./types.js";
+
+export { DEFAULT_RUNTIME_PROVIDER };
 
 export interface RuntimeAdapter {
   id(): string;
@@ -18,11 +25,31 @@ export function registerRuntimeAdapter(id: string, factory: () => RuntimeAdapter
 }
 
 export function createRuntimeAdapter(id: string): RuntimeAdapter {
-  const factory = adapters.get(id);
+  let factory = adapters.get(id);
+  if (!factory) {
+    try {
+      factory = adapters.get(normalizeRuntimeProvider(id));
+    } catch {
+      // not a provider id; keep factory undefined
+    }
+  }
   if (!factory) {
     throw new Error(`Unknown runtime adapter: ${id}`);
   }
   return factory();
+}
+
+/** Resolve provider from env `AFK_RUNTIME`, explicit id, or default (`local-cli`). */
+export function resolveRuntimeAdapter(
+  provider?: string,
+): RuntimeAdapter {
+  const raw =
+    provider ??
+    process.env.AFK_RUNTIME ??
+    process.env.AFK_PROVIDER ??
+    DEFAULT_RUNTIME_PROVIDER;
+  const normalized: RuntimeProvider = normalizeRuntimeProvider(raw);
+  return createRuntimeAdapter(normalized);
 }
 
 export function listRuntimeAdapterIds(): string[] {

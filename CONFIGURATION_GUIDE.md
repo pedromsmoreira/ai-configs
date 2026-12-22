@@ -119,7 +119,7 @@ The day-to-day workflow is the [devmode plugin](plugins/devmode/README.md). `/de
 
 Claude Code loads that same plugin directory with `--plugin-dir`. The commands and the install steps are in [plugins/devmode/CLAUDE_CODE.md](plugins/devmode/CLAUDE_CODE.md).
 
-The **AFK orchestrator** lives in [plugins/afk](plugins/afk/README.md). Run `/setup-afk` to verify Node.js 22.20+ and install `plugins/afk/scripts` dependencies. Label a GitHub Issue `afk:queued` on the implementation repo and use `/afk-run` or `node plugins/afk/scripts/bin/afk.mjs dequeue`. Copy `plugins/afk/templates/repo-afk.json` to the target repo as `.afk.json`. Claude Code: [plugins/afk/CLAUDE_CODE.md](plugins/afk/CLAUDE_CODE.md).
+The **AFK orchestrator** lives in [plugins/afk](plugins/afk/README.md). Run `/setup-afk` to verify Node.js 22.20+ and install `plugins/afk/scripts` dependencies. Label a GitHub Issue `afk:queued` on the implementation repo and use `/afk-run` or `node plugins/afk/scripts/bin/afk.mjs dequeue`. Copy `plugins/afk/templates/repo-afk.json` to the target repo as `.afk.json` (default `provider` is **`local-cli`**; set `"provider": "cursor-cloud"` for Cloud Agents). Claude Code: [plugins/afk/CLAUDE_CODE.md](plugins/afk/CLAUDE_CODE.md).
 
 ### Quick Reference
 

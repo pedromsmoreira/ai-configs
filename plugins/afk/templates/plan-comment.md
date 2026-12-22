@@ -6,7 +6,8 @@ runId: "<uuid>"
 issue: 42
 repo: "owner/name"
 harness: "cursor | claude-code"
-runtime: "cursor-cloud-agents"
+provider: "local-cli"
+runtime: "local-cli"
 baseRef: main
 integrationBranch: cursor/afk-issue-42
 slices:

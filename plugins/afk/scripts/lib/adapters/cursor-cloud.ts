@@ -28,7 +28,7 @@ function recordKey(handle: WorkerHandle): string {
 
 export class CursorCloudAgentsAdapter implements RuntimeAdapter {
   id(): string {
-    return "cursor-cloud-agents";
+    return "cursor-cloud";
   }
 
   async launchWorker(req: WorkerLaunchRequest): Promise<WorkerHandle> {
@@ -124,4 +124,6 @@ export class CursorCloudAgentsAdapter implements RuntimeAdapter {
   }
 }
 
-registerRuntimeAdapter("cursor-cloud-agents", () => new CursorCloudAgentsAdapter());
+const cursorCloudFactory = () => new CursorCloudAgentsAdapter();
+registerRuntimeAdapter("cursor-cloud", cursorCloudFactory);
+registerRuntimeAdapter("cursor-cloud-agents", cursorCloudFactory);

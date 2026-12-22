@@ -12,16 +12,18 @@ describe("RuntimeAdapter contract — Cursor Cloud Agents v1", () => {
     CursorCloudAgentsAdapter.resetStore();
   });
 
-  it("registers cursor-cloud-agents and stubs", () => {
+  it("registers local-cli, cursor-cloud, and stubs", () => {
     const ids = listRuntimeAdapterIds();
+    assert.ok(ids.includes("local-cli"));
+    assert.ok(ids.includes("cursor-cloud"));
     assert.ok(ids.includes("cursor-cloud-agents"));
     assert.ok(ids.includes("docker-sbx"));
     assert.ok(ids.includes("claude-worktree"));
   });
 
   it("launch, status, artifacts, pause, resume, stop", async () => {
-    const adapter = createRuntimeAdapter("cursor-cloud-agents");
-    assert.equal(adapter.id(), "cursor-cloud-agents");
+    const adapter = createRuntimeAdapter("cursor-cloud");
+    assert.equal(adapter.id(), "cursor-cloud");
 
     const handle = await adapter.launchWorker({
       correlationId: "42-slice-api",

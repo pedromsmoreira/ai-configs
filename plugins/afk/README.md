@@ -1,6 +1,6 @@
 # AFK Agents plugin
 
-Provider-agnostic **AFK orchestrator** for GitHub Issues: seven steps, two human gates, Cloud Agent workers (v1), proof of work, pre–Gate 2 review, and PRs with a **human-readable Summary** (never auto-merge).
+Provider-agnostic **AFK orchestrator** for GitHub Issues: seven steps, two human gates, **local CLI workers by default** (`local-cli` in git worktrees), optional **Cursor Cloud** (`cursor-cloud`), proof of work, pre–Gate 2 review, and PRs with a **human-readable Summary** (never auto-merge).
 
 ## Install
 
@@ -20,7 +20,7 @@ Subcommands: `dequeue`, `plan`, `worker`, `review`, `pr`.
 
 ## Workflow
 
-Label an issue `afk:queued`, run `afk dequeue` (or optional GitHub Action in `templates/workflows/afk-dequeue.yml.example`). Approve the plan with `afk:plan-approved` or `/afk approve plan`. After workers finish and review passes with **0 Majors**, the orchestrator opens a PR and sets `afk:pr-ready`.
+Label an issue `afk:queued`, run `afk dequeue` (or optional GitHub Action in `templates/workflows/afk-dequeue.yml.example`). Approve the plan with `afk:plan-approved` or `/afk approve plan`. Workers run via **`local-cli`** unless `.afk.json` sets `"provider": "cursor-cloud"`. After review passes with **0 Majors**, the orchestrator opens a PR and sets `afk:pr-ready`.
 
 See the Phase 2 spec in Pedro's knowledge base (`afk-agents-orchestrator-spec.md`) for label contracts and architecture.
 
@@ -28,7 +28,7 @@ See the Phase 2 spec in Pedro's knowledge base (`afk-agents-orchestrator-spec.md
 
 | Environment | Usage |
 | --- | --- |
-| **Cursor / Grok Build** | Primary; loads this plugin and Cursor Cloud Agents runtime. |
+| **Cursor / Grok Build** | Primary; loads this plugin. Default runtime is **local CLI** (`agent` / `cursor-agent`) in worktrees. |
 | **Claude Code** | `claude --plugin-dir plugins/afk` — see [CLAUDE_CODE.md](CLAUDE_CODE.md). |
 
 ## Tests

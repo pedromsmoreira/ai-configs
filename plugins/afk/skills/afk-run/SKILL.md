@@ -19,7 +19,7 @@ Wait for `afk:plan-approved` or `/afk approve plan`. On revise, return to planni
 
 ## Fan-out (step 4)
 
-After approval, set `afk:in-progress`. Launch up to **3** parallel workers via `RuntimeAdapter` (`cursor-cloud-agents` v1). Branch-per-slice; merge to `cursor/afk-issue-{N}`.
+After approval, set `afk:in-progress`. Launch up to **3** parallel workers via `RuntimeAdapter`. Default provider is **`local-cli`** (Cursor/Grok CLI in git worktrees on Pedro's laptop). Set `.afk.json` `provider` to **`cursor-cloud`** for Cloud Agents. Branch-per-slice; merge to `cursor/afk-issue-{N}`.
 
 ## Steps 5–7
 
