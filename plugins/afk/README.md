@@ -2,11 +2,14 @@
 
 Provider-agnostic **AFK orchestrator** for GitHub Issues: seven steps, two human gates, **local CLI workers by default** (`local-cli` in git worktrees), optional **Cursor Cloud** (`cursor-cloud`), proof of work, pre–Gate 2 review, and PRs with a **human-readable Summary** (never auto-merge).
 
+**→ [Local setup guide (Windows & macOS)](LOCAL_SETUP.md)** — prerequisites, plugin install, `.afk.json`, labels, and first smoke test.
+
 ## Install
 
-1. Link this plugin from the [ai-configs marketplace](../.cursor-plugin/marketplace.json) or copy `plugins/afk/` into your tooling checkout.
-2. Run `/setup-afk` (or `skills/setup-afk/SKILL.md`) — requires **Node.js ≥ 22.20**.
-3. In the **implementation repo**, copy `templates/repo-afk.json` to `.afk.json` and set `proofOfWorkProfile` to `go-backend` or `frontend-ui`.
+1. Follow **[LOCAL_SETUP.md](LOCAL_SETUP.md)** for a full laptop walkthrough, or briefly:
+2. Link this plugin from the [ai-configs marketplace](../.cursor-plugin/marketplace.json) or copy `plugins/afk/` into your tooling checkout.
+3. Run `/setup-afk` (or `skills/setup-afk/SKILL.md`) — requires **Node.js ≥ 22.20**.
+4. In the **implementation repo**, copy `templates/repo-afk.json` to `.afk.json` and set `proofOfWorkProfile` to `go-backend` or `frontend-ui`.
 
 ## CLI
 

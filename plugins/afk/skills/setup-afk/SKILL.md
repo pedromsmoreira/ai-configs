@@ -11,3 +11,4 @@ disable-model-invocation: true
 3. Optional PATH shim: run `node plugins/afk/scripts/bin/afk.mjs help` or link `afk.cmd` / shell alias to that entry.
 4. Copy `templates/repo-afk.json` to the target repo as `.afk.json`. Default `provider` is `local-cli`; set `provider` to `cursor-cloud` for Cloud Agents. Tune `localCli.binary` (`agent` or `cursor-agent`) and optional `localCli.sandbox` (e.g. Docker `sbx`).
 5. Recommend UTF-8 `.gitattributes` for cross-platform line endings (see plugin README).
+6. Point the user to [LOCAL_SETUP.md](../../LOCAL_SETUP.md) for the full Windows/macOS laptop guide.
