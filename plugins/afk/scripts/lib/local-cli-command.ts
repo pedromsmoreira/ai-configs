@@ -46,8 +46,9 @@ export function buildAgentCommand(input: BuildAgentCommandInput): AgentInvocatio
   };
 }
 
-export function defaultLogPath(worktreePath: string, sessionId: string): string {
-  return joinPaths(worktreePath, ".afk", `${sessionId}.log`);
+/** Worker logs live outside the git worktree so `git add -A` in the worktree cannot commit them. */
+export function defaultLogPath(repoPath: string, sessionId: string): string {
+  return joinPaths(repoPath, ".afk", "logs", `${sessionId}.log`);
 }
 
 export function resolveWorktreesRoot(repoPath: string, config: LocalCliConfig): string {

@@ -17,7 +17,12 @@ import {
   defaultLogPath,
   resolveWorktreesRoot,
 } from "../local-cli-command.js";
-import { joinPaths } from "../platform.js";
+import { buildAllowlistedWorkerEnv } from "../platform.js";
+import {
+  formatRedactedSpawnLog,
+  redactSecrets,
+  toRepoRelativePosix,
+} from "../sanitize.js";
 import { registerRuntimeAdapter, type RuntimeAdapter } from "../runtime-adapter.js";
 import type {
   ArtifactRef,
@@ -38,8 +43,15 @@ export type WorktreeHooks = {
   remove: (repoPath: string, worktreePath: string) => Promise<void>;
 };
 
+export type SpawnInvocation = {
+  command: string;
+  args: string[];
+  cwd: string;
+  env: NodeJS.ProcessEnv;
+};
+
 export type ProcessHooks = {
-  spawn: (inv: { command: string; args: string[]; cwd: string }) => Promise<{ pid: number }>;
+  spawn: (inv: SpawnInvocation) => Promise<{ pid: number }>;
 };
 
 type WorkerRecord = {
@@ -50,6 +62,8 @@ type WorkerRecord = {
   sessionId: string;
   worktreePath: string;
   logPath: string;
+  worktreeRef: string;
+  logRef: string;
   pid?: number;
   lastInvocation?: { command: string; args: string[] };
 };
@@ -60,11 +74,28 @@ function recordKey(handle: WorkerHandle): string {
   return `${handle.adapterId}:${handle.externalId}`;
 }
 
+function worktreeRelativeRef(correlationId: string): string {
+  const safeId = correlationId.replace(/[^a-zA-Z0-9._-]/g, "-");
+  return `.afk/worktrees/${safeId}`;
+}
+
 function defaultWorktreeHooks(): WorktreeHooks {
   return {
     add: addWorktree,
     remove: removeWorktree,
   };
+}
+
+function workerEnv(
+  config: LocalCliConfig,
+  secretsProfile: string,
+): NodeJS.ProcessEnv {
+  const profileKeys =
+    secretsProfile && secretsProfile !== "default" ? [secretsProfile] : [];
+  return buildAllowlistedWorkerEnv(process.env, [
+    ...(config.envAllowlist ?? []),
+    ...profileKeys,
+  ]);
 }
 
 function defaultProcessHooks(): ProcessHooks {
@@ -73,6 +104,7 @@ function defaultProcessHooks(): ProcessHooks {
       new Promise((resolve, reject) => {
         const child = spawn(inv.command, inv.args, {
           cwd: inv.cwd,
+          env: inv.env,
           shell: false,
           windowsHide: true,
           detached: true,
@@ -126,7 +158,7 @@ export class LocalCliAdapter implements RuntimeAdapter {
     };
 
     const worktreePath = await this.worktrees.add(spec);
-    const logPath = defaultLogPath(worktreePath, sessionId);
+    const logPath = defaultLogPath(localReq.repoPath, sessionId);
     await mkdir(path.dirname(logPath), { recursive: true });
 
     const invocation = buildAgentCommand({
@@ -144,6 +176,9 @@ export class LocalCliAdapter implements RuntimeAdapter {
       workerBranch: localReq.workerBranch,
     };
 
+    const worktreeRef = worktreeRelativeRef(localReq.correlationId);
+    const logRef = toRepoRelativePosix(localReq.repoPath, logPath);
+
     const rec: WorkerRecord = {
       req: localReq,
       status: "running",
@@ -151,19 +186,28 @@ export class LocalCliAdapter implements RuntimeAdapter {
         {
           at: new Date().toISOString(),
           kind: "phase",
-          message: `Worktree ${worktreePath} branch ${localReq.workerBranch}`,
+          message: `Worktree ${worktreeRef} branch ${localReq.workerBranch}`,
         },
       ],
       paused: false,
       sessionId,
       worktreePath,
       logPath,
+      worktreeRef,
+      logRef,
       lastInvocation: { command: invocation.command, args: invocation.args },
     };
     store.set(recordKey(handle), rec);
 
-    await this.logLine(rec, `spawn: ${invocation.command} ${invocation.args.join(" ")}`);
-    const { pid } = await this.processes.spawn(invocation);
+    const spawnEnv = workerEnv(this.localConfig, localReq.secretsProfile);
+    await this.logLine(
+      rec,
+      `spawn: ${formatRedactedSpawnLog(invocation.command, invocation.args)}`,
+    );
+    const { pid } = await this.processes.spawn({
+      ...invocation,
+      env: spawnEnv,
+    });
     rec.pid = pid;
 
     return handle;
@@ -188,7 +232,7 @@ export class LocalCliAdapter implements RuntimeAdapter {
         yield {
           at: new Date().toISOString(),
           kind: "log",
-          message: tail.trim().slice(-2000),
+          message: redactSecrets(tail.trim().slice(-2000)),
         };
       }
     } catch {
@@ -199,21 +243,18 @@ export class LocalCliAdapter implements RuntimeAdapter {
   async collectArtifacts(handle: WorkerHandle): Promise<ArtifactRef[]> {
     const rec = store.get(recordKey(handle));
     if (!rec) return [];
-    const refs: ArtifactRef[] = [
+    return [
       {
         name: "agent-log",
         kind: "log",
-        pathOrUrl: rec.logPath,
+        pathOrUrl: rec.logRef,
+      },
+      {
+        name: "worktree",
+        kind: "log",
+        pathOrUrl: rec.worktreeRef,
       },
     ];
-    if (rec.lastInvocation) {
-      refs.push({
-        name: "invocation",
-        kind: "log",
-        pathOrUrl: `${rec.lastInvocation.command} ${rec.lastInvocation.args.join(" ")}`,
-      });
-    }
-    return refs;
   }
 
   async pause(handle: WorkerHandle): Promise<void> {
@@ -239,8 +280,14 @@ export class LocalCliAdapter implements RuntimeAdapter {
       resume: true,
     });
     rec.lastInvocation = { command: invocation.command, args: invocation.args };
-    await this.logLine(rec, `resume: ${invocation.command} ${invocation.args.join(" ")}`);
-    const { pid } = await this.processes.spawn(invocation);
+    await this.logLine(
+      rec,
+      `resume: ${formatRedactedSpawnLog(invocation.command, invocation.args)}`,
+    );
+    const { pid } = await this.processes.spawn({
+      ...invocation,
+      env: workerEnv(this.localConfig, rec.req.secretsProfile),
+    });
     rec.pid = pid;
     rec.events.push({
       at: new Date().toISOString(),
@@ -266,17 +313,18 @@ export class LocalCliAdapter implements RuntimeAdapter {
       rec.events.push({
         at: new Date().toISOString(),
         kind: "log",
-        message: `Worktree cleanup failed: ${msg}`,
+        message: redactSecrets(`Worktree cleanup failed: ${msg}`),
       });
     }
   }
 
   private async logLine(rec: WorkerRecord, line: string): Promise<void> {
-    await appendFile(rec.logPath, `${line}\n`, "utf8");
+    const safe = redactSecrets(line);
+    await appendFile(rec.logPath, `${safe}\n`, "utf8");
     rec.events.push({
       at: new Date().toISOString(),
       kind: "log",
-      message: line,
+      message: safe,
     });
   }
 

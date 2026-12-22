@@ -13,6 +13,6 @@
     "worktreesDir": ".afk/worktrees"
   },
   "notifications": {
-    "githubMention": "@pedromsmoreira"
+    "githubMention": "@<your-github-handle>"
   }
 }

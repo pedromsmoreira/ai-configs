@@ -22,7 +22,7 @@ Subcommands: `dequeue`, `plan`, `worker`, `review`, `pr`.
 
 Label an issue `afk:queued`, run `afk dequeue` (or optional GitHub Action in `templates/workflows/afk-dequeue.yml.example`). Approve the plan with `afk:plan-approved` or `/afk approve plan`. Workers run via **`local-cli`** unless `.afk.json` sets `"provider": "cursor-cloud"`. After review passes with **0 Majors**, the orchestrator opens a PR and sets `afk:pr-ready`.
 
-See the Phase 2 spec in Pedro's knowledge base (`afk-agents-orchestrator-spec.md`) for label contracts and architecture.
+See the Phase 2 AFK orchestrator spec (`afk-agents-orchestrator-spec.md` in your knowledge base) for label contracts and architecture.
 
 ## Harness
 

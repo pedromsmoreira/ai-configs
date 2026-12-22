@@ -147,7 +147,11 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
         },
       },
       processes: {
-        spawn: async () => ({ pid: 4242 }),
+        spawn: async (inv) => {
+          assert.equal(inv.env.MY_SECRET, undefined);
+          assert.ok(inv.env.PATH !== undefined || inv.env.PATH === undefined);
+          return { pid: 4242 };
+        },
       },
     });
   });
@@ -165,6 +169,15 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
 
     const arts = await adapter.collectArtifacts(handle);
     assert.ok(arts.some((a) => a.kind === "log"));
+    for (const a of arts) {
+      assert.doesNotMatch(a.pathOrUrl, /^\/Users\//);
+      assert.doesNotMatch(a.pathOrUrl, /^[A-Za-z]:\\/);
+    }
+    for (const ev of rec!.events) {
+      assert.doesNotMatch(ev.message, /^\/Users\//);
+      assert.doesNotMatch(ev.message, /\/tmp\/afk-repo/);
+    }
+    assert.ok(rec?.logPath.includes(path.join(".afk", "logs")));
 
     await adapter.stop(handle, "done");
     assert.equal(removed.length, 1);

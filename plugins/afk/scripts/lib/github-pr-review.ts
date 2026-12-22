@@ -23,7 +23,7 @@ export function formatFindingReviewComment(
 
 ${finding.detail}
 
-Pedro: address at Gate 2 or dismiss with reply.`;
+Reviewer: address at Gate 2 or dismiss with reply.`;
 }
 
 export function buildPrReviewComments(

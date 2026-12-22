@@ -17,6 +17,49 @@ export type SpawnResult = {
   stderr: string;
 };
 
+const BASE_WORKER_ENV_ALLOWLIST = [
+  "PATH",
+  "PATHEXT",
+  "HOME",
+  "USERPROFILE",
+  "HOMEDRIVE",
+  "HOMEPATH",
+  "SYSTEMROOT",
+  "COMSPEC",
+  "WINDIR",
+  "TMPDIR",
+  "TEMP",
+  "TMP",
+  "LANG",
+  "LC_ALL",
+  "LC_CTYPE",
+  "TERM",
+  "NO_COLOR",
+  "FORCE_COLOR",
+  "APPDATA",
+  "LOCALAPPDATA",
+  "PROGRAMFILES",
+  "PROGRAMFILES(X86)",
+  "OS",
+] as const;
+
+/** Build env for spawned local workers — never pass through the full host environment. */
+export function buildAllowlistedWorkerEnv(
+  source: NodeJS.ProcessEnv = process.env,
+  extraKeys: string[] = [],
+): NodeJS.ProcessEnv {
+  const allowed = new Set<string>([
+    ...BASE_WORKER_ENV_ALLOWLIST,
+    ...extraKeys,
+  ]);
+  const env: NodeJS.ProcessEnv = {};
+  for (const key of allowed) {
+    const value = source[key];
+    if (value !== undefined) env[key] = value;
+  }
+  return env;
+}
+
 export function spawnAsync(
   command: string,
   args: string[],
@@ -25,7 +68,7 @@ export function spawnAsync(
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, {
       cwd: options.cwd,
-      env: options.env ?? process.env,
+      env: options.env ?? buildAllowlistedWorkerEnv(),
       shell: false,
       windowsHide: true,
     });

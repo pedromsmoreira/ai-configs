@@ -21,6 +21,8 @@ export type LocalCliConfig = {
    * Example: `sbx` with `["run", "--"]` → `sbx run -- agent ...`
    */
   sandbox?: { command: string; args: string[] };
+  /** Extra env var names (values from host) allowed when spawning local workers. */
+  envAllowlist?: string[];
 };
 
 export type AfkRepoConfig = {
@@ -42,6 +44,7 @@ export const DEFAULT_LOCAL_CLI: LocalCliConfig = {
   resumeFlag: "--resume",
   sessionIdFlag: "--session",
   worktreesDir: ".afk/worktrees",
+  envAllowlist: [],
 };
 
 const PROVIDER_ALIASES: Record<string, RuntimeProvider> = {
@@ -75,6 +78,7 @@ export function mergeLocalCliConfig(
     ...partial,
     args: [...DEFAULT_LOCAL_CLI.args, ...(partial?.args ?? [])],
     sandbox: partial?.sandbox,
+    envAllowlist: partial?.envAllowlist ?? DEFAULT_LOCAL_CLI.envAllowlist,
   };
 }
 

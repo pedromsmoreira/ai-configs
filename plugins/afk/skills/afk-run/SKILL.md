@@ -19,8 +19,8 @@ Wait for `afk:plan-approved` or `/afk approve plan`. On revise, return to planni
 
 ## Fan-out (step 4)
 
-After approval, set `afk:in-progress`. Launch up to **3** parallel workers via `RuntimeAdapter`. Default provider is **`local-cli`** (Cursor/Grok CLI in git worktrees on Pedro's laptop). Set `.afk.json` `provider` to **`cursor-cloud`** for Cloud Agents. Branch-per-slice; merge to `cursor/afk-issue-{N}`.
+After approval, set `afk:in-progress`. Launch up to **3** parallel workers via `RuntimeAdapter`. Default provider is **`local-cli`** (Cursor/Grok CLI in git worktrees on the host machine). Set `.afk.json` `provider` to **`cursor-cloud`** for Cloud Agents. Branch-per-slice; merge to `cursor/afk-issue-{N}`.
 
 ## Steps 5–7
 
-Gather PoW (`afk-proof`), run review loop (`afk-review`), render PR with **human-readable `## Summary` first** (`render-pr-body.ts` + `templates/pr-body.md`), post Minor/Nit as PR review comments, set `afk:pr-ready`. Request Pedro's PR review; do not merge.
+Gather PoW (`afk-proof`), run review loop (`afk-review`), render PR with **human-readable `## Summary` first** (`render-pr-body.ts` + `templates/pr-body.md`), post Minor/Nit as PR review comments, set `afk:pr-ready`. Request human PR review; do not merge.
