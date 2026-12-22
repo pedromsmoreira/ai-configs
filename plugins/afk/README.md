@@ -2,14 +2,14 @@
 
 Provider-agnostic **AFK orchestrator** for GitHub Issues: seven steps, two human gates, **local CLI workers by default** (`local-cli` in git worktrees), optional **Cursor Cloud** (`cursor-cloud`), proof of work, pre–Gate 2 review, and PRs with a **human-readable Summary** (never auto-merge).
 
-**→ [Local setup guide (Windows & macOS)](LOCAL_SETUP.md)** — prerequisites, plugin install, `.afk.json`, labels, and first smoke test.
+**→ [Local setup guide (Windows & macOS)](LOCAL_SETUP.md)** — prerequisites, plugin install, `.agents/afk.json`, labels, and first smoke test.
 
 ## Install
 
 1. Follow **[LOCAL_SETUP.md](LOCAL_SETUP.md)** for a full laptop walkthrough, or briefly:
 2. Link this plugin from the [ai-configs marketplace](../.cursor-plugin/marketplace.json) or copy `plugins/afk/` into your tooling checkout.
 3. Run `/setup-afk` (or `skills/setup-afk/SKILL.md`) — requires **Node.js ≥ 22.20**.
-4. In the **implementation repo**, copy `templates/repo-afk.json` to `.afk.json` and set `proofOfWorkProfile` to `go-backend` or `frontend-ui`.
+4. In the **implementation repo**, copy `templates/repo-afk.json` to `.agents/afk.json` and set `proofOfWorkProfile` to `go-backend` or `frontend-ui`.
 
 ## CLI
 
@@ -23,7 +23,7 @@ Subcommands: `dequeue`, `plan`, `worker`, `review`, `pr`.
 
 ## Workflow
 
-Label an issue `afk:queued`, run `afk dequeue` (or optional GitHub Action in `templates/workflows/afk-dequeue.yml.example`). Approve the plan with `afk:plan-approved` or `/afk approve plan`. Workers run via **`local-cli`** unless `.afk.json` sets `"provider": "cursor-cloud"`. After review passes with **0 Majors**, the orchestrator opens a PR and sets `afk:pr-ready`.
+Label an issue `afk:queued`, run `afk dequeue` (or optional GitHub Action in `templates/workflows/afk-dequeue.yml.example`). Approve the plan with `afk:plan-approved` or `/afk approve plan`. Workers run via **`local-cli`** unless `.agents/afk.json` sets `"provider": "cursor-cloud"`. After review passes with **0 Majors**, the orchestrator opens a PR and sets `afk:pr-ready`.
 
 See the Phase 2 AFK orchestrator spec (`afk-agents-orchestrator-spec.md` in your knowledge base) for label contracts and architecture.
 

@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
+  AFK_WORKTREES_DIR_REL,
   mergeLocalCliConfig,
   type LocalCliConfig,
 } from "../afk-config.js";
@@ -76,7 +77,7 @@ function recordKey(handle: WorkerHandle): string {
 
 function worktreeRelativeRef(correlationId: string): string {
   const safeId = correlationId.replace(/[^a-zA-Z0-9._-]/g, "-");
-  return `.afk/worktrees/${safeId}`;
+  return `${AFK_WORKTREES_DIR_REL}/${safeId}`;
 }
 
 function defaultWorktreeHooks(): WorktreeHooks {

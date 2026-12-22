@@ -11,4 +11,4 @@ Before `afk pr` opens a pull request, validate that `## Summary` in `templates/p
 
 Pause at Gate 1 (`afk:awaiting-plan-approval`) and Gate 2 (`afk:pr-ready`). Stop on `afk:blocked`. Resume only from GitHub-visible labels or `/afk` comments.
 
-Default worker runtime is **`local-cli`** (git worktree + local `agent` CLI). Use `.afk.json` `provider: "cursor-cloud"` when Cloud Agents should run the slice.
+Default worker runtime is **`local-cli`** (git worktree + local `agent` CLI). Use `.agents/afk.json` `provider: "cursor-cloud"` when Cloud Agents should run the slice.

@@ -99,12 +99,12 @@ describe("git worktree helpers", () => {
     const repo = path.join("C:", "projects", "app");
     const dir = worktreeDirectory({
       repoPath: repo,
-      worktreesRoot: path.join(repo, ".afk", "worktrees"),
+      worktreesRoot: path.join(repo, ".agents/afk", "worktrees"),
       correlationId: "42/slice",
       workerBranch: "b",
       baseRef: "main",
     });
-    assert.ok(dir.includes(".afk"));
+    assert.ok(dir.includes(".agents/afk"));
     assert.ok(dir.includes("42-slice") || dir.includes("42-slice"));
   });
 
@@ -124,7 +124,7 @@ describe("git worktree helpers", () => {
 
   it("resolveWorktreesRoot relative to repo", () => {
     const root = resolveWorktreesRoot("/repo", mergeLocalCliConfig());
-    assert.equal(root, path.join("/repo", ".afk", "worktrees"));
+    assert.equal(root, path.join("/repo", ".agents/afk", "worktrees"));
   });
 });
 
@@ -140,7 +140,7 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
         add: async (spec) =>
           worktreeDirectory({
             ...spec,
-            worktreesRoot: path.join(spec.repoPath, ".afk", "worktrees"),
+            worktreesRoot: path.join(spec.repoPath, ".agents/afk", "worktrees"),
           }),
         remove: async (_repo, wt) => {
           removed.push(wt);
@@ -177,7 +177,7 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
       assert.doesNotMatch(ev.message, /^\/Users\//);
       assert.doesNotMatch(ev.message, /\/tmp\/afk-repo/);
     }
-    assert.ok(rec?.logPath.includes(path.join(".afk", "logs")));
+    assert.ok(rec?.logPath.includes(path.join(".agents/afk", "logs")));
 
     await adapter.stop(handle, "done");
     assert.equal(removed.length, 1);
@@ -187,6 +187,6 @@ describe("LocalCliAdapter lifecycle (mocked)", () => {
 
   it("previewWorktreePath stays under repo worktrees dir", () => {
     const wt = adapter.previewWorktreePath(baseReq);
-    assert.ok(wt.startsWith(path.join(baseReq.repoPath, ".afk", "worktrees")));
+    assert.ok(wt.startsWith(path.join(baseReq.repoPath, ".agents/afk", "worktrees")));
   });
 });

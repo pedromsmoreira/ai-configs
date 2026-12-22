@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { LocalCliConfig } from "./afk-config.js";
+import { AFK_LOGS_DIR_REL, type LocalCliConfig } from "./afk-config.js";
 import { joinPaths } from "./platform.js";
 
 export type AgentInvocation = {
@@ -48,7 +48,7 @@ export function buildAgentCommand(input: BuildAgentCommandInput): AgentInvocatio
 
 /** Worker logs live outside the git worktree so `git add -A` in the worktree cannot commit them. */
 export function defaultLogPath(repoPath: string, sessionId: string): string {
-  return joinPaths(repoPath, ".afk", "logs", `${sessionId}.log`);
+  return joinPaths(repoPath, AFK_LOGS_DIR_REL, `${sessionId}.log`);
 }
 
 export function resolveWorktreesRoot(repoPath: string, config: LocalCliConfig): string {

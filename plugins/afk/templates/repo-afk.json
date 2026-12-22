@@ -10,7 +10,7 @@
     "args": [],
     "resumeFlag": "--resume",
     "sessionIdFlag": "--session",
-    "worktreesDir": ".afk/worktrees"
+    "worktreesDir": ".agents/afk/worktrees"
   },
   "notifications": {
     "githubMention": "@<your-github-handle>"

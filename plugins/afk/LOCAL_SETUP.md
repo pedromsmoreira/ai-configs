@@ -49,7 +49,7 @@ Get-Command agent -ErrorAction SilentlyContinue
 Get-Command cursor-agent -ErrorAction SilentlyContinue
 ```
 
-Set `localCli.binary` in `.afk.json` to the command that exists (`agent` or `cursor-agent`).
+Set `localCli.binary` in `.agents/afk.json` to the command that exists (`agent` or `cursor-agent`).
 
 **GitHub CLI**
 
@@ -62,7 +62,7 @@ You need permission to read/write **issues**, **labels**, and **pull requests** 
 
 ### Proof-of-work toolchains (target repo)
 
-Match `.afk.json` `proofOfWorkProfile`:
+Match `.agents/afk.json` `proofOfWorkProfile`:
 
 | Profile | Typical toolchain on the laptop |
 | --- | --- |
@@ -150,12 +150,13 @@ Slash commands follow the `afk:` namespace (see [CLAUDE_CODE.md](CLAUDE_CODE.md)
 
 Do this in the **app repo** where issues and PRs live—not in ai-configs.
 
-### 4.1 `.afk.json`
+### 4.1 `.agents/afk.json`
 
 Copy the template and edit:
 
 ```bash
-cp /path/to/ai-configs/plugins/afk/templates/repo-afk.json .afk.json
+mkdir -p .agents
+cp /path/to/ai-configs/plugins/afk/templates/repo-afk.json .agents/afk.json
 ```
 
 Example (adjust placeholders):
@@ -168,7 +169,7 @@ Example (adjust placeholders):
   "localCli": {
     "binary": "agent",
     "args": [],
-    "worktreesDir": ".afk/worktrees",
+    "worktreesDir": ".agents/afk/worktrees",
     "envAllowlist": []
   },
   "notifications": {
@@ -189,11 +190,11 @@ Example (adjust placeholders):
 Never commit local worktrees or worker logs. Add to the **target repo** `.gitignore`:
 
 ```gitignore
-# AFK orchestrator local state
-.afk/
+# AFK orchestrator runtime (gitignored). Keeps committed .agents/afk.json and other .agents/* tracked.
+.agents/afk/
 ```
 
-This covers `.afk/worktrees/` and `.afk/logs/` (logs are stored outside worktrees by design).
+This covers `.agents/afk/worktrees/` and `.agents/afk/logs/` (logs are stored outside worktrees by design).
 
 ### 4.3 GitHub labels
 
@@ -247,7 +248,7 @@ Use a **small, low-risk issue** in `<org>/<repo>`.
      ```
 
 6. **Gate 1 — plan approval:** On the issue, confirm an **AFK Plan** comment and label `afk:awaiting-plan-approval`. Approve with label **`afk:plan-approved`** or comment **`/afk approve plan`** (first line).
-7. **Local execution:** With `provider: local-cli`, workers use **git worktrees** under `.afk/worktrees/` and the configured CLI binary. Watch issue transitions: `afk:in-progress` → `afk:review-loop`.
+7. **Local execution:** With `provider: local-cli`, workers use **git worktrees** under `.agents/afk/worktrees/` and the configured CLI binary. Watch issue transitions: `afk:in-progress` → `afk:review-loop`.
 8. **Proof of work:** An **AFK Proof of Work** JSON comment should appear with profile-appropriate checks (`go-backend` or `frontend-ui`).
 9. **Pre–Gate 2 review:** Loop runs until **0 Major** findings; remaining Minor/Nit items become **PR review comments** (not PR body text).
 10. **Gate 2:** Open the linked PR. Review human-readable **`## Summary`**, PoW table, and pass status. Merge manually when satisfied—**never auto-merge**.
@@ -281,7 +282,7 @@ Ensure `sbx` is on `PATH` before dequeue.
 
 ### Switch to Cloud Agents (`cursor-cloud`)
 
-In `.afk.json`:
+In `.agents/afk.json`:
 
 ```json
 {
@@ -299,10 +300,10 @@ Workers run via the **Cursor Cloud Agents** adapter instead of local worktrees. 
 | --- | --- |
 | **`agent` / `cursor-agent` not found** | Install/update Cursor CLI; fix `PATH`. Set `localCli.binary` to the name that `Get-Command` / `command -v` finds. |
 | **Worker fails immediately** | Run `npm run check` in `plugins/afk/scripts`. Confirm `repoPath` / clone path points at the implementation repo with `git` metadata. |
-| **Stale worktrees** | Stop workers, then from the **implementation repo**: `git worktree list`, remove orphans with `git worktree remove --force <path>`, `git worktree prune`. Safe to delete `.afk/worktrees/*` only when no worker is running. |
+| **Stale worktrees** | Stop workers, then from the **implementation repo**: `git worktree list`, remove orphans with `git worktree remove --force <path>`, `git worktree prune`. Safe to delete `.agents/afk/worktrees/*` only when no worker is running. |
 | **`gh` auth errors** | `gh auth login`, `gh auth refresh`, confirm scopes for issues/PRs on `<org>/<repo>`. |
-| **Missing env in worker** | Do **not** pass the full host `process.env`. Add the **variable name** to `localCli.envAllowlist` in `.afk.json` (see `buildAllowlistedWorkerEnv` in `plugins/afk/scripts/lib/platform.ts`). |
-| **Secrets in logs** | Spawn lines redact tokens; logs live under `.afk/logs/` (gitignored). If something still leaks, file an issue—never paste live tokens into GitHub. |
+| **Missing env in worker** | Do **not** pass the full host `process.env`. Add the **variable name** to `localCli.envAllowlist` in `.agents/afk.json` (see `buildAllowlistedWorkerEnv` in `plugins/afk/scripts/lib/platform.ts`). |
+| **Secrets in logs** | Spawn lines redact tokens; logs live under `.agents/afk/logs/` (gitignored). If something still leaks, file an issue—never paste live tokens into GitHub. |
 | **Absolute paths in PoW/PR** | PoW `logRef` and recording paths must be **repo-relative** (e.g. `artifacts/test.log`). Local absolute paths are rejected for GitHub rendering. |
 
 ---
@@ -312,8 +313,8 @@ Workers run via the **Cursor Cloud Agents** adapter instead of local worktrees. 
 | Item | Location |
 | --- | --- |
 | Default runtime | `local-cli` |
-| Config file | Target repo `.afk.json` |
-| Local state (gitignored) | `.afk/worktrees/`, `.afk/logs/` |
+| Config file | Target repo `.agents/afk.json` |
+| Local state (gitignored) | `.agents/afk/worktrees/`, `.agents/afk/logs/` |
 | Workflow skill | `/afk-run` |
 | Setup skill | `/setup-afk` |
 | Script tests | `cd plugins/afk/scripts && npm run check` |

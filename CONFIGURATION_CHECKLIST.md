@@ -95,7 +95,8 @@ The [devmode plugin](plugins/devmode/README.md) is the controller for a task. Th
 
 - [ ] Link `plugins/afk` for Cursor (see [plugins/afk/README.md](plugins/afk/README.md))
 - [ ] Run `/setup-afk` (Node.js 22.20+)
-- [ ] Copy `plugins/afk/templates/repo-afk.json` to the implementation repo as `.afk.json`
+- [ ] Copy `plugins/afk/templates/repo-afk.json` to the implementation repo as `.agents/afk.json`
+- [ ] Add `.agents/afk/` to the implementation repo `.gitignore` (do not ignore all of `.agents/`)
 
 ## Optional Customizations
 

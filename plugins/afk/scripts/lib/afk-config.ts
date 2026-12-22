@@ -3,6 +3,15 @@ import path from "node:path";
 
 export const DEFAULT_RUNTIME_PROVIDER = "local-cli" as const;
 
+/** Committed AFK config at the target repo root (under `.agents/`). */
+export const AFK_CONFIG_REL_PATH = ".agents/afk.json";
+
+/** Gitignored runtime state directory (worktrees + logs). */
+export const AFK_STATE_DIR_REL = ".agents/afk";
+
+export const AFK_WORKTREES_DIR_REL = `${AFK_STATE_DIR_REL}/worktrees`;
+export const AFK_LOGS_DIR_REL = `${AFK_STATE_DIR_REL}/logs`;
+
 export type RuntimeProvider = "local-cli" | "cursor-cloud";
 
 export type LocalCliConfig = {
@@ -43,7 +52,7 @@ export const DEFAULT_LOCAL_CLI: LocalCliConfig = {
   args: [],
   resumeFlag: "--resume",
   sessionIdFlag: "--session",
-  worktreesDir: ".afk/worktrees",
+  worktreesDir: AFK_WORKTREES_DIR_REL,
   envAllowlist: [],
 };
 
@@ -85,7 +94,7 @@ export function mergeLocalCliConfig(
 export async function loadAfkRepoConfig(
   repoPath: string,
 ): Promise<AfkRepoConfig> {
-  const file = path.join(repoPath, ".afk.json");
+  const file = path.join(repoPath, AFK_CONFIG_REL_PATH);
   const text = await readFile(file, "utf8");
   return JSON.parse(text) as AfkRepoConfig;
 }

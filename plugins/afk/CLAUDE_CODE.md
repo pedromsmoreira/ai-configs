@@ -12,4 +12,4 @@ claude --plugin-dir /path/to/ai-configs/plugins/afk
 | `/afk:setup-afk` | Node 22.20 check and `npm ci` in `scripts/` |
 | `@agent-afk:afk-orchestrator` | Orchestrator persona |
 
-Default runtime **`local-cli`** runs the Cursor/Grok CLI in git worktrees. Set `.afk.json` `provider` to `cursor-cloud` for Cloud Agents. Headless Claude worktree adapter remains a stub in v1.
+Default runtime **`local-cli`** runs the Cursor/Grok CLI in git worktrees. Set `.agents/afk.json` `provider` to `cursor-cloud` for Cloud Agents. Headless Claude worktree adapter remains a stub in v1.

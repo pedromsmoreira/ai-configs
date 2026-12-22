@@ -31,18 +31,18 @@ describe("log redaction", () => {
 
   it("stores logs outside the worktree", () => {
     const repo = path.join("/tmp", "my-repo");
-    const wt = path.join(repo, ".afk", "worktrees", "slice-1");
+    const wt = path.join(repo, ".agents/afk", "worktrees", "slice-1");
     const log = defaultLogPath(repo, "sess-abc");
     assert.ok(!log.startsWith(wt));
-    assert.equal(log, path.join(repo, ".afk", "logs", "sess-abc.log"));
+    assert.equal(log, path.join(repo, ".agents/afk", "logs", "sess-abc.log"));
   });
 });
 
 describe("relative-only paths for GitHub", () => {
   it("converts absolute paths to repo-relative POSIX", () => {
     const repo = path.join("/Users", "dev", "project");
-    const absLog = path.join(repo, ".afk", "logs", "x.log");
-    assert.equal(toRepoRelativePosix(repo, absLog), ".afk/logs/x.log");
+    const absLog = path.join(repo, ".agents/afk", "logs", "x.log");
+    assert.equal(toRepoRelativePosix(repo, absLog), ".agents/afk/logs/x.log");
   });
 
   it("detects absolute local paths", () => {

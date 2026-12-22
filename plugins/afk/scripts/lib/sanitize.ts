@@ -1,4 +1,5 @@
 import path from "node:path";
+import { AFK_LOGS_DIR_REL } from "./afk-config.js";
 import type { ProofOfWorkBundle } from "./types.js";
 import { toPosixPath } from "./platform.js";
 
@@ -74,7 +75,7 @@ export function toRepoRelativePosix(repoPath: string, absolutePath: string): str
   const rel = path.relative(repoPath, absolutePath);
   if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
     const base = path.basename(absolutePath);
-    return `.afk/logs/${base}`;
+    return `${AFK_LOGS_DIR_REL}/${base}`;
   }
   return toPosixPath(rel);
 }
