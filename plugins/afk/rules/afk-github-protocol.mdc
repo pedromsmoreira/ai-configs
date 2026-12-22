@@ -1,0 +1,15 @@
+---
+description: "AFK GitHub label and comment contract for issues and PRs."
+alwaysApply: false
+globs: []
+---
+
+# AFK GitHub protocol
+
+Primary workflow labels (exclusive): `afk:queued`, `afk:planning`, `afk:awaiting-plan-approval`, `afk:in-progress`, `afk:review-loop`, `afk:pr-ready`, `afk:blocked`.
+
+Signal labels (additive): `afk:plan-approved`, `afk:plan-revise`, `afk:resume-work`, `afk:replan`, `afk:reset`.
+
+Comments (first line, case-insensitive): `/afk approve plan`, `/afk revise plan`, `/afk acknowledge pr` (ack does not merge).
+
+Post `<!-- afk-transition: from=... to=... run=UUID -->` on state changes. Never remove `afk:plan-approved` from the issue.

@@ -91,6 +91,12 @@ The [devmode plugin](plugins/devmode/README.md) is the controller for a task. Th
 - [ ] Optional: `/add-plugin pstack` when you want how and why answers on a read-only question
 - [ ] Try `/devmode-help` on a real task, then send the `/devmode` prompt it gives you
 
+### Optional: AFK orchestrator plugin
+
+- [ ] Link `plugins/afk` for Cursor (see [plugins/afk/README.md](plugins/afk/README.md))
+- [ ] Run `/setup-afk` (Node.js 22.20+)
+- [ ] Copy `plugins/afk/templates/repo-afk.json` to the implementation repo as `.afk.json`
+
 ## Optional Customizations
 
 ### Additional Rules

@@ -1,0 +1,11 @@
+{
+  "proofOfWorkProfile": "go-backend",
+  "runtime": "cursor-cloud-agents",
+  "harness": "cursor",
+  "maxParallelWorkers": 3,
+  "maxReviewIterations": 5,
+  "maxWorkerIterationsPerSlice": 8,
+  "notifications": {
+    "githubMention": "@pedromsmoreira"
+  }
+}

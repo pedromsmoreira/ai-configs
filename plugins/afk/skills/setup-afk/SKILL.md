@@ -1,0 +1,13 @@
+---
+name: setup-afk
+description: Verify Node.js 22.20+, install plugins/afk/scripts dependencies, and document cross-platform PATH for the afk CLI on Windows and macOS.
+disable-model-invocation: true
+---
+
+# setup-afk
+
+1. Require **Node.js ≥ 22.20** (`node --version`). On Windows use Git for Windows so `git` is on PATH.
+2. From this plugin: `cd plugins/afk/scripts && npm ci && npm run check`.
+3. Optional PATH shim: run `node plugins/afk/scripts/bin/afk.mjs help` or link `afk.cmd` / shell alias to that entry.
+4. Copy `templates/repo-afk.json` to the target repo as `.afk.json` and set `proofOfWorkProfile` to `go-backend` or `frontend-ui`.
+5. Recommend UTF-8 `.gitattributes` for cross-platform line endings (see plugin README).

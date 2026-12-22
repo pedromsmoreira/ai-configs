@@ -4,7 +4,7 @@
     "name": "Pedro Moreira"
   },
   "metadata": {
-    "description": "Cursor plugins from the ai-configs pack. devmode is the development workflow."
+    "description": "Cursor plugins from the ai-configs pack: devmode for interactive workflow, afk for GitHub Issue orchestration."
   },
   "plugins": [
     {
@@ -14,6 +14,14 @@
       "category": "developer-tools",
       "keywords": ["workflow", "devmode", "planning", "tdd", "review"],
       "tags": ["workflow", "planning", "review"]
+    },
+    {
+      "name": "afk",
+      "source": "plugins/afk",
+      "description": "AFK agents orchestrator: GitHub Issue gates, plan artifacts, Cloud Agent workers, proof of work, and human-readable PRs (never auto-merge).",
+      "category": "developer-tools",
+      "keywords": ["afk", "orchestrator", "github", "cloud-agents"],
+      "tags": ["automation", "github", "agents"]
     }
   ]
 }
