@@ -41,9 +41,11 @@ done
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-find "$plugin/skills" -mindepth 2 -maxdepth 2 -name SKILL.md -printf '%h\n' \
-  | xargs -n1 basename \
-  | sort >"$tmp/skills"
+while IFS= read -r skill_md; do
+  basename "$(dirname "$skill_md")"
+done < <(
+  find "$plugin/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | LC_ALL=C sort
+) | LC_ALL=C sort >"$tmp/skills"
 
 printf '%s\n' afk-plan afk-proof afk-review afk-run setup-afk | sort >"$tmp/expect-skills"
 if ! diff -u "$tmp/expect-skills" "$tmp/skills" >"$tmp/skill-diff"; then
