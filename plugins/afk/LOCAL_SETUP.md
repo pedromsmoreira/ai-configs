@@ -112,37 +112,107 @@ Subcommands: `dequeue`, `plan`, `worker`, `review`, `pr`. On Windows you can als
 
 ---
 
-## 3. Enable the plugin in your harness
+## 3. Machine-wide `.agents` home (plugin install)
 
-Same pattern as [`plugins/devmode/`](../devmode/README.md): link the plugin directory into Cursor’s local plugins, or pass it to Claude Code with `--plugin-dir`.
+Use one **provider-agnostic** install location on your laptop. Each harness only adds a **link** to that folder—switching harnesses does not repeat plugin setup. This mirrors per-repo **`.agents/afk.json`** + gitignored **`.agents/afk/`** for worktrees and logs.
 
-### Cursor / Grok Build
+| Scope | Location | Contents |
+| --- | --- | --- |
+| **Machine** | `~/.agents/plugins` (`%USERPROFILE%\.agents\plugins` on Windows) | Plugin checkouts (via junction/symlink). User-wide defaults only—**no tokens or secrets** in files under `.agents`. |
+| **Per implementation repo** | `.agents/afk.json` (committed) and `.agents/afk/` (gitignored) | AFK config, worktrees, worker logs |
 
-From your **ai-configs** checkout:
+After `git pull` in your **ai-configs** clone, the `afk` link under `~/.agents/plugins/afk` picks up updates automatically.
 
-```bash
-mkdir -p ~/.cursor/plugins/local
-ln -sfn "$(pwd)/plugins/afk" ~/.cursor/plugins/local/afk
+### 3.1 Common — link `afk` into `~/.agents/plugins`
+
+Point `~/.agents/plugins/afk` at the **`plugins/afk`** directory inside your ai-configs clone (junction on Windows, symlink on macOS).
+
+**macOS (zsh):**
+
+```zsh
+mkdir -p ~/.agents/plugins
+ln -sfn /path/to/ai-configs/plugins/afk ~/.agents/plugins/afk
 ```
 
-On Windows (PowerShell, run as your user):
+**Windows (PowerShell):**
 
 ```powershell
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\plugins\local"
-cmd /c mklink /J "$env:USERPROFILE\.cursor\plugins\local\afk" "C:\path\to\ai-configs\plugins\afk"
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.agents\plugins" | Out-Null
+cmd /c mklink /J "$env:USERPROFILE\.agents\plugins\afk" "C:\path\to\ai-configs\plugins\afk"
 ```
 
-Restart Cursor or reload the window. Then run **`/setup-afk`** once (installs `plugins/afk/scripts` deps and documents PATH). Use **`/afk-run`** to drive the workflow on a labeled issue.
+### 3.2 Cursor / Grok Build
 
-The marketplace entry in [`.cursor-plugin/marketplace.json`](../../.cursor-plugin/marketplace.json) also lists `afk` if you install from the repo catalog.
+Make **`~/.cursor/plugins/local`** itself a symlink (macOS) or junction (Windows) to **`~/.agents/plugins`**, so every plugin in `.agents/plugins` is loaded.
 
-### Claude Code
+**Safe migration:** If `~/.cursor/plugins/local` is already a real directory with plugins, **move** each child into `~/.agents/plugins` before replacing `local` with the link. The setup scripts rename the old folder to `local.migrated.<timestamp>`—they never delete your plugins.
+
+**macOS (zsh):**
+
+```zsh
+# After ~/.agents/plugins/afk exists (section 3.1)
+agents_plugins="${HOME}/.agents/plugins"
+cursor_local="${HOME}/.cursor/plugins/local"
+mkdir -p "$(dirname "$cursor_local")"
+# If cursor_local is a directory (not a symlink), move children into agents_plugins first.
+if [[ -d "$cursor_local" && ! -L "$cursor_local" ]]; then
+  for entry in "$cursor_local"/*; do
+    [[ -e "$entry" ]] || continue
+    name=$(basename "$entry")
+    [[ -e "$agents_plugins/$name" ]] || mv "$entry" "$agents_plugins/$name"
+  done
+  mv "$cursor_local" "${cursor_local}.migrated.$(date +%Y%m%d%H%M%S)"
+fi
+ln -sfn "$agents_plugins" "$cursor_local"
+```
+
+**Windows (PowerShell):** same migration idea, then:
+
+```powershell
+$agents = "$env:USERPROFILE\.agents\plugins"
+$local = "$env:USERPROFILE\.cursor\plugins\local"
+# Move existing plugin folders from $local into $agents when needed, then:
+cmd /c mklink /J "$local" "$agents"
+```
+
+Restart Cursor or reload the window. Run **`/setup-afk`** once, then **`/afk-run`** on a labeled issue. The catalog in [`.cursor-plugin/marketplace.json`](../../.cursor-plugin/marketplace.json) still lists `afk` if you install from the repo marketplace instead.
+
+### 3.3 Claude Code
+
+Do **not** junction or symlink **`~/.claude/plugins`**—Claude Code manages that directory.
+
+Use **`--plugin-dir`** pointing at **`~/.agents/plugins/afk`**:
 
 ```bash
-claude --plugin-dir /path/to/ai-configs/plugins/afk
+claude --plugin-dir ~/.agents/plugins/afk
 ```
 
-Slash commands follow the `afk:` namespace (see [CLAUDE_CODE.md](CLAUDE_CODE.md)), e.g. `/afk:afk-run`, `/afk:setup-afk`.
+Persist a convenience command in your shell profile:
+
+- **macOS (zsh):** alias `claude-afk='claude --plugin-dir "${HOME}/.agents/plugins/afk"'` in `~/.zshrc`
+- **Windows (PowerShell):** function + `Set-Alias claude-afk` in `$PROFILE` (see setup script below)
+
+Slash commands use the `afk:` namespace (see [CLAUDE_CODE.md](CLAUDE_CODE.md)), e.g. `/afk:afk-run`, `/afk:setup-afk`.
+
+### 3.4 Automated setup (idempotent)
+
+From your ai-configs clone (path defaults to the repo root relative to the script):
+
+**macOS / Linux / Git Bash:**
+
+```bash
+bash plugins/afk/scripts/setup-agents-home.sh --both
+# or: --cursor | --claude | --both
+```
+
+**Windows (PowerShell):**
+
+```powershell
+.\plugins\afk\scripts\setup-agents-home.ps1 -Both
+# or: -Cursor | -Claude | -Both
+```
+
+Optional `-AiConfigsRoot` / trailing path argument overrides the ai-configs root. Safe to re-run; migrates a non-link `~/.cursor/plugins/local` instead of deleting it. Scripts never write secrets.
 
 ---
 
@@ -317,4 +387,7 @@ Workers run via the **Cursor Cloud Agents** adapter instead of local worktrees. 
 | Local state (gitignored) | `.agents/afk/worktrees/`, `.agents/afk/logs/` |
 | Workflow skill | `/afk-run` |
 | Setup skill | `/setup-afk` |
+| Machine plugin home | `~/.agents/plugins` → link `afk` to ai-configs `plugins/afk` |
+| Harness links | Cursor: `~/.cursor/plugins/local` → `~/.agents/plugins`; Claude: `--plugin-dir ~/.agents/plugins/afk` |
+| Setup scripts | `plugins/afk/scripts/setup-agents-home.sh` / `setup-agents-home.ps1` |
 | Script tests | `cd plugins/afk/scripts && npm run check` |

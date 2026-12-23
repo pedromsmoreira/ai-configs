@@ -7,7 +7,7 @@ Provider-agnostic **AFK orchestrator** for GitHub Issues: seven steps, two human
 ## Install
 
 1. Follow **[LOCAL_SETUP.md](LOCAL_SETUP.md)** for a full laptop walkthrough, or briefly:
-2. Link this plugin from the [ai-configs marketplace](../.cursor-plugin/marketplace.json) or copy `plugins/afk/` into your tooling checkout.
+2. Run **`plugins/afk/scripts/setup-agents-home.sh`** (macOS/Linux/Git Bash) or **`setup-agents-home.ps1`** (Windows) to link `plugins/afk` into **`~/.agents/plugins`**, then wire Cursor and/or Claude per the guide. Alternatively use the [ai-configs marketplace](../.cursor-plugin/marketplace.json) catalog entry.
 3. Run `/setup-afk` (or `skills/setup-afk/SKILL.md`) — requires **Node.js ≥ 22.20**.
 4. In the **implementation repo**, copy `templates/repo-afk.json` to `.agents/afk.json` and set `proofOfWorkProfile` to `go-backend` or `frontend-ui`.
 
@@ -32,7 +32,7 @@ See the Phase 2 AFK orchestrator spec (`afk-agents-orchestrator-spec.md` in your
 | Environment | Usage |
 | --- | --- |
 | **Cursor / Grok Build** | Primary; loads this plugin. Default runtime is **local CLI** (`agent` / `cursor-agent`) in worktrees. |
-| **Claude Code** | `claude --plugin-dir plugins/afk` — see [CLAUDE_CODE.md](CLAUDE_CODE.md). |
+| **Claude Code** | `claude --plugin-dir ~/.agents/plugins/afk` (after setup) — see [CLAUDE_CODE.md](CLAUDE_CODE.md). |
 
 ## Tests
 

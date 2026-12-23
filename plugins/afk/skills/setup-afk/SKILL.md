@@ -12,4 +12,5 @@ disable-model-invocation: true
 4. Create `.agents/` if needed and copy `templates/repo-afk.json` to `.agents/afk.json` in the target repo. Default `provider` is `local-cli`; set `provider` to `cursor-cloud` for Cloud Agents. Tune `localCli.binary` (`agent` or `cursor-agent`) and optional `localCli.sandbox` (e.g. Docker `sbx`).
 5. Recommend UTF-8 `.gitattributes` for cross-platform line endings (see plugin README).
 6. Ensure the target repo `.gitignore` includes `.agents/afk/` only (not all of `.agents/`).
-7. Point the user to [LOCAL_SETUP.md](../../LOCAL_SETUP.md) for the full Windows/macOS laptop guide.
+7. Recommend **`plugins/afk/scripts/setup-agents-home.sh`** or **`setup-agents-home.ps1`** for `~/.agents/plugins` and harness links (see [LOCAL_SETUP.md](../../LOCAL_SETUP.md)).
+8. Point the user to [LOCAL_SETUP.md](../../LOCAL_SETUP.md) for the full Windows/macOS laptop guide.

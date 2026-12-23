@@ -73,6 +73,11 @@ if ! grep -q '## Summary' plugins/afk/templates/pr-body.md; then
   fail "pr-body template must lead with Summary"
 fi
 
+for setup_script in setup-agents-home.sh setup-agents-home.ps1; do
+  [[ -f "$plugin/scripts/$setup_script" ]] || fail "missing scripts/$setup_script"
+done
+bash -n "$plugin/scripts/setup-agents-home.sh"
+
 cd "$plugin/scripts"
 npm ci --silent
 npm run check --silent
