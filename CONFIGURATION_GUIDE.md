@@ -17,6 +17,7 @@ ai-configs/                 # clone root
 ├── rules/                  # Coding standards (.mdc)
 ├── skills/                 # Agent Skills–compliant task guides
 ├── plugins/devmode/      # Cursor plugin: the development workflow
+├── plugins/afk/          # Cursor plugin: AFK GitHub Issue orchestrator
 ├── .cursor-plugin/         # Marketplace manifest for that plugin
 ├── AGENTS.md               # Cross-editor baseline (optional in each app repo)
 ├── CONFIGURATION_GUIDE.md  # This file
@@ -117,6 +118,8 @@ See [skills/README.md](skills/README.md) for the skills that ship in this pack, 
 The day-to-day workflow is the [devmode plugin](plugins/devmode/README.md). `/devmode` picks the phase and reads the skill that owns it. `/devmode-help` names that phase and stops. `/setup-devmode` runs `plugins/devmode/skills/setup-devmode/scripts/install.sh`, asks where this project's rules live and whether the forge is GitHub or GitLab, then runs `plugins/devmode/skills/setup-devmode/scripts/project_config.sh` with the workspace root. The answers are written to that project's `.cursor/rules/devmode.mdc`.
 
 Claude Code loads that same plugin directory with `--plugin-dir`. The commands and the install steps are in [plugins/devmode/CLAUDE_CODE.md](plugins/devmode/CLAUDE_CODE.md).
+
+The **AFK orchestrator** lives in [plugins/afk](plugins/afk/README.md). For a laptop walkthrough (Windows and macOS), start with **[plugins/afk/LOCAL_SETUP.md](plugins/afk/LOCAL_SETUP.md)**. Link the plugin into **`~/.agents/plugins`** with **`plugins/afk/scripts/setup-agents-home.sh`** or **`setup-agents-home.ps1`**, then run `/setup-afk` to verify Node.js 22.20+ and install `plugins/afk/scripts` dependencies. Label a GitHub Issue `afk:queued` on the implementation repo and use `/afk-run` or `node plugins/afk/scripts/bin/afk.mjs dequeue`. Copy `plugins/afk/templates/repo-afk.json` to the target repo as `.agents/afk.json` (default `provider` is **`local-cli`**; set `"provider": "cursor-cloud"` for Cloud Agents). Claude Code: [plugins/afk/CLAUDE_CODE.md](plugins/afk/CLAUDE_CODE.md).
 
 ### Quick Reference
 

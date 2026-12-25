@@ -1,0 +1,65 @@
+name: AFK scripts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/afk/**"
+      - ".github/workflows/afk-scripts.yml"
+  pull_request:
+    paths:
+      - "plugins/afk/**"
+      - ".github/workflows/afk-scripts.yml"
+  workflow_dispatch:
+    inputs:
+      include_macos:
+        description: Run macOS job (optional; slow runner queue)
+        type: boolean
+        default: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20"
+          cache: npm
+          cache-dependency-path: plugins/afk/scripts/package-lock.json
+      - name: npm ci and check
+        working-directory: plugins/afk/scripts
+        shell: bash
+        run: |
+          npm ci
+          npm run check
+      - name: plugin manifest test
+        if: runner.os != 'Windows'
+        run: bash plugins/afk/scripts/plugin_test.sh
+      - name: plugin manifest test (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: bash plugins/afk/scripts/plugin_test.sh
+
+  test-macos:
+    if: github.event_name == 'workflow_dispatch' && inputs.include_macos
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20"
+          cache: npm
+          cache-dependency-path: plugins/afk/scripts/package-lock.json
+      - name: npm ci and check
+        working-directory: plugins/afk/scripts
+        shell: bash
+        run: |
+          npm ci
+          npm run check
+      - name: plugin manifest test
+        run: bash plugins/afk/scripts/plugin_test.sh
