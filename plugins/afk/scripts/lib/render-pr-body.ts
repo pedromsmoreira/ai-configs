@@ -16,7 +16,12 @@ export type PrBodyInput = {
   powIssueCommentUrl: string;
 };
 
-const FORBIDDEN_IN_SUMMARY = [/\{[\s\S]*"runId"/, /\bafk:/, /```json/i];
+const FORBIDDEN_IN_SUMMARY = [
+  /\{[\s\S]*"runId"/,
+  /\bafk:/,
+  /```json/i,
+  /\breview-[a-zA-Z0-9._-]+-i\d+\b/,
+];
 
 export function validateSummaryHumanReadable(summary: string): string[] {
   const errors: string[] = [];
@@ -26,6 +31,9 @@ export function validateSummaryHumanReadable(summary: string): string[] {
     if (re.test(trimmed)) errors.push(`Summary contains forbidden pattern: ${re}`);
   }
   if (trimmed.includes("runId=")) errors.push("Summary must not contain runId");
+  if (/\breview-[a-zA-Z0-9._-]+-i\d+\b/.test(trimmed)) {
+    errors.push("Summary must not contain reviewer session ids (see .agents/afk/logs/)");
+  }
   return errors;
 }
 

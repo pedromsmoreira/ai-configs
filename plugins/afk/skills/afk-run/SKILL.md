@@ -23,4 +23,4 @@ After approval, set `afk:in-progress`. Launch up to **3** parallel workers via `
 
 ## Steps 5–7
 
-Gather PoW (`afk-proof`), run review loop (`afk-review`), render PR with **human-readable `## Summary` first** (`render-pr-body.ts` + `templates/pr-body.md`), post Minor/Nit as PR review comments, set `afk:pr-ready`. Request human PR review; do not merge.
+Gather PoW (`afk-proof`), run review loop (`afk-review`) with **fresh reviewer sessions** (`review-session.ts` — never worker/resume for review), render PR with **human-readable `## Summary` first** (`render-pr-body.ts` + `templates/pr-body.md`), post Minor/Nit as PR review comments, set `afk:pr-ready`. Request human PR review; do not merge.

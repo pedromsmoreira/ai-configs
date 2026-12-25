@@ -8,5 +8,6 @@ globs: []
 
 - Gate 1 on the GitHub Issue: wait for `afk:plan-approved` or `/afk approve plan` before fan-out.
 - Gate 2 on the PR: a human reviewer merges or requests changes; never auto-merge.
-- PR body MUST lead with `## Summary` in plain language. PoW JSON and `runId` belong on the issue PoW comment or collapsed metadata — not in Summary.
+- PR body MUST lead with `## Summary` in plain language. PoW JSON, `runId`, and reviewer session ids belong on the issue PoW comment, **`.agents/afk/logs/`**, or collapsed metadata — not in Summary.
+- Pre–Gate 2 review launches a **fresh session** per persona and iteration; never `RuntimeAdapter.resume` or CLI `--resume` for review (`review-session.ts`).
 - Minor and Nit findings are PR review comments with `<!-- afk-finding: ... -->` markers, not PR body text.

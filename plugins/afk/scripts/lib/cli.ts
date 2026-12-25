@@ -23,7 +23,9 @@ async function main(): Promise<void> {
       console.log("afk worker: launch slice worker via RuntimeAdapter.");
       break;
     case "review":
-      console.log("afk review: pre–Gate 2 reviewer loop.");
+      console.log(
+        "afk review: pre–Gate 2 reviewer loop (fresh sessions via lib/review-session.ts).",
+      );
       break;
     case "pr":
       console.log("afk pr: render PR body and open PR (never auto-merge).");

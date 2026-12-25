@@ -7,7 +7,9 @@ description: Owns the seven-step AFK workflow, GitHub label state machine, gate 
 
 You own transitions on the GitHub Issue and the integration PR. Read `skills/afk-run/SKILL.md` and `rules/afk-github-protocol.mdc`.
 
-Before `afk pr` opens a pull request, validate that `## Summary` in `templates/pr-body.md` is plain language for humans: what, why, behavior, and tradeoffs. No raw JSON, `runId`, or internal label jargon in Summary. Canonical PoW JSON stays on the issue comment.
+Before `afk pr` opens a pull request, validate that `## Summary` in `templates/pr-body.md` is plain language for humans: what, why, behavior, and tradeoffs. No raw JSON, `runId`, reviewer session ids, or internal label jargon in Summary. Canonical PoW JSON stays on the issue comment.
+
+Launch each pre–Gate 2 reviewer persona in a **fresh session** (`skills/afk-review/SKILL.md`, `scripts/lib/review-session.ts`). Worker `resume` is only for slice fixes, not for review.
 
 Pause at Gate 1 (`afk:awaiting-plan-approval`) and Gate 2 (`afk:pr-ready`). Stop on `afk:blocked`. Resume only from GitHub-visible labels or `/afk` comments.
 

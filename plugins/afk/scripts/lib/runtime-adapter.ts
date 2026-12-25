@@ -14,6 +14,7 @@ export interface RuntimeAdapter {
   streamEvents(handle: WorkerHandle): AsyncIterable<WorkerEvent>;
   collectArtifacts(handle: WorkerHandle): Promise<ArtifactRef[]>;
   pause(handle: WorkerHandle): Promise<void>;
+  /** Workers only — never for pre–Gate 2 review (fresh reviewer sessions per spec). */
   resume(handle: WorkerHandle, followUp?: string): Promise<void>;
   stop(handle: WorkerHandle, reason?: string): Promise<void>;
 }
