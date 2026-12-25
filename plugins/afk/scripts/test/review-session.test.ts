@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { DEFAULT_LOCAL_CLI } from "../lib/afk-config.js";
+import { toPosixPath } from "../lib/platform.js";
 import {
   assertCloudReviewerIsNewRun,
   assertReviewerInvocationIsFreshSession,
@@ -40,7 +41,7 @@ describe("Fresh reviewer sessions (spec 2026-12-25)", () => {
     assert.ok(invocation.args.includes("--session"));
     assertReviewerInvocationIsFreshSession(invocation, config, workerSession);
     assert.notEqual(sessionId, workerSession);
-    assert.ok(logPath.includes(".agents/afk/logs"));
+    assert.ok(toPosixPath(logPath).includes(".agents/afk/logs"));
     assert.ok(logPath.endsWith(`${sessionId}.log`));
   });
 
