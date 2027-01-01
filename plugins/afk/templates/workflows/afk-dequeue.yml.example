@@ -1,0 +1,20 @@
+# Optional: invoke afk dequeue when an issue is labeled afk:queued
+name: AFK dequeue
+on:
+  issues:
+    types: [labeled]
+jobs:
+  dequeue:
+    if: github.event.label.name == 'afk:queued'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20"
+      - run: npm ci
+        working-directory: plugins/afk/scripts
+      - run: node bin/afk.mjs dequeue
+        working-directory: plugins/afk/scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

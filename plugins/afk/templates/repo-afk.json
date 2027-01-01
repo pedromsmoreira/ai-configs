@@ -1,0 +1,18 @@
+{
+  "proofOfWorkProfile": "go-backend",
+  "provider": "local-cli",
+  "harness": "cursor",
+  "maxParallelWorkers": 3,
+  "maxReviewIterations": 5,
+  "maxWorkerIterationsPerSlice": 8,
+  "localCli": {
+    "binary": "agent",
+    "args": [],
+    "resumeFlag": "--resume",
+    "sessionIdFlag": "--session",
+    "worktreesDir": ".agents/afk/worktrees"
+  },
+  "notifications": {
+    "githubMention": "@<your-github-handle>"
+  }
+}

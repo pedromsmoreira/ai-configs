@@ -1,0 +1,19 @@
+{
+  "name": "afk",
+  "displayName": "AFK Agents",
+  "version": "0.1.0",
+  "description": "Provider-agnostic AFK orchestrator: GitHub Issue gates, plan artifacts, Cloud Agent workers, proof of work, pre–Gate 2 review, and human-readable PRs (never auto-merge).",
+  "author": {
+    "name": "Pedro Moreira"
+  },
+  "homepage": "https://github.com/pedromsmoreira/ai-configs",
+  "repository": "https://github.com/pedromsmoreira/ai-configs",
+  "license": "MIT",
+  "keywords": ["afk", "orchestrator", "github", "cloud-agents", "workflow"],
+  "category": "developer-tools",
+  "tags": ["automation", "github", "agents"],
+  "logo": "assets/logo.svg",
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./rules/"
+}

@@ -19,7 +19,7 @@ Clone this repository into whatever parent directory you use for tooling (for ex
 
 There is no git submodule flow. Copying `skills/` gives you the Go, React, testing, git, and delivery skills in this pack. To install Matt Pocock skills and Addy Osmani skills, run `bash plugins/devmode/skills/setup-devmode/scripts/install.sh` on a machine with Node.js 22.20 or later. The script asks whether to install into the user profile or the current project. A project install takes the workspace root as its second argument. In Cursor, `/setup-devmode` asks the same question and runs that script. `/add-plugin pstack` is optional, for a read-only question about how something works or why it was built that way.
 
-The development workflow itself is the [`devmode`](plugins/devmode/README.md) Cursor plugin. `/devmode` picks one phase and the skill that owns it. Link the plugin, run `/setup-devmode`, then start a task with `/devmode`.
+The development workflow is the [`devmode`](plugins/devmode/README.md) Cursor plugin (`/devmode`). For **async GitHub Issue orchestration** (plan approval gates, Cloud Agent workers, proof of work, PR review), use the [`afk`](plugins/afk/README.md) plugin (`/setup-afk`, `/afk-run`). Link plugins from [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json).
 
 ## Quick install (Cursor project)
 
